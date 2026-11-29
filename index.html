@@ -258,6 +258,217 @@ footer{background:#292720;margin-top:75px}footer .brand{color:#f7f3eb}footer .br
  .recap-heading{font-size:22px}
  .recap-actions{grid-template-columns:1fr}
 }
+
+/* ===== PRINT'S : NOUVELLE IDENTITÉ VIOLETTE ===== */
+:root {
+  --navy: #4b16a8;
+  --navy2: #6726c7;
+  --gold: #f5b400;
+  --cream: #ffffff;
+  --ink: #171329;
+  --muted: #77718a;
+  --line: #e9e3f5;
+  --white: #ffffff;
+  --shadow: 0 10px 28px rgba(75, 22, 168, .09);
+}
+
+body {
+  background: #faf9ff;
+  color: var(--ink);
+}
+
+.topbar {
+  background: #4b16a8;
+  color: #ffffff;
+}
+
+.nav {
+  background: #ffffff;
+  border-bottom: 1px solid #eee8f8;
+}
+
+.brand,
+.brand span {
+  color: #4b16a8;
+}
+
+.hero {
+  background: linear-gradient(135deg, #ffffff, #f3edff);
+}
+
+.hero h1,
+.hero h2 {
+  color: #251044;
+}
+
+.hero p {
+  color: #77718a;
+}
+
+.chip {
+  border: 1px solid #e5dcf5;
+  background: #ffffff;
+  color: #4b16a8;
+  border-radius: 24px;
+}
+
+.chip.active {
+  background: #4b16a8;
+  color: #ffffff;
+  border-color: #4b16a8;
+}
+
+.product {
+  background: #ffffff;
+  border: 1px solid #e6def4;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 5px 18px rgba(75, 22, 168, .06);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.product:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(75, 22, 168, .13);
+  border-color: #cbb6f0;
+}
+
+.photo {
+  background: #f5f1fc;
+}
+
+.tag {
+  background: #4b16a8;
+  color: #ffffff;
+  border-radius: 20px;
+}
+
+.gallery-open {
+  background: #4b16a8;
+  color: #ffffff;
+  border-radius: 24px;
+}
+
+.gallery-open:hover,
+.add:hover {
+  background: #6726c7;
+  color: #ffffff;
+}
+
+.product-body {
+  padding: 16px;
+}
+
+.category {
+  color: #8155bd;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.fulfillment-badge {
+  background: #f2ebff;
+  color: #5b25a8;
+  border-radius: 20px;
+}
+
+.product h3 {
+  color: #201333;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
+}
+
+.desc {
+  color: #77718a;
+}
+
+.price {
+  color: #4b16a8;
+  font-weight: 800;
+}
+
+.add {
+  background: #4b16a8;
+  color: #ffffff;
+  border-radius: 24px;
+  padding: 11px 16px;
+}
+
+.note {
+  background: #f4efff;
+  border: 1px solid #e3d6fa;
+  color: #4b16a8;
+  border-radius: 12px;
+}
+
+footer {
+  background: #351078;
+}
+
+footer .brand,
+footer .brand span {
+  color: #ffffff;
+}
+
+.drawer {
+  background: #ffffff;
+}
+
+.drawer-head {
+  border-color: #e9e3f5;
+}
+
+.close {
+  background: #f2ebff;
+  color: #4b16a8;
+  border-radius: 10px;
+}
+
+.checkout {
+  background: #4b16a8;
+  color: #ffffff;
+  border-radius: 24px;
+}
+
+.gallery-box {
+  border-radius: 18px;
+  border: 1px solid #e9e3f5;
+}
+
+.gallery-head h3 {
+  color: #351078;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
+}
+
+.gallery-controls button {
+  background: #4b16a8;
+  color: #ffffff;
+  border-radius: 12px;
+}
+
+.gallery-thumbs button {
+  border-radius: 10px;
+  border-color: #e5dcf5;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #f5b400;
+  outline-offset: 3px;
+}
+
+@media (max-width: 620px) {
+  .product {
+    border-radius: 14px;
+  }
+
+  .product-body {
+    padding: 12px;
+  }
+}
  
 </style>
 </head>
