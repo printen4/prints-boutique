@@ -170,7 +170,86 @@ footer{background:#292720;margin-top:75px}footer .brand{color:#f7f3eb}footer .br
 .gallery-head h3{font:400 20px Georgia,serif}.gallery-controls button{border-radius:2px;background:#292720}
 .gallery-thumbs button{border-radius:2px}
 @media(max-width:900px){.hero-inner{grid-template-columns:1fr 1fr;gap:25px;padding:56px 22px}.hero-art{min-height:320px}.art-back{height:270px}.art-front{height:245px}}
-@media(max-width:620px){.topbar{font-size:8px;letter-spacing:1.5px}.nav{padding:14px 16px;gap:10px}.brand{font-size:26px}.navlinks{gap:12px;font-size:10px}.cartbtn{padding:10px 11px;font-size:10px}.hero-inner{display:flex;flex-direction:column;align-items:stretch;padding:48px 20px 36px;gap:30px}h1{font-size:53px;letter-spacing:-2px}.hero p{font-size:13px}.hero-caption{margin-top:28px}.hero-art{min-height:290px;width:100%;max-width:430px;margin:auto}.art-back{height:245px;width:67%;right:7%}.art-front{height:225px;width:62%;left:3%}.art-back strong,.art-front strong{font-size:34px}.art-stamp{width:62px;height:62px;font-size:20px}.trust{padding:16px 20px;grid-template-columns:1fr;gap:3px}.trust div{padding:12px 5px}main{margin:42px auto;padding:0 16px}.section-head h2{font-size:29px}.controls{grid-template-columns:1fr 1fr}.controls input{grid-column:1/-1}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo{height:155px}.product-body{padding:11px}.product h3{font-size:14px}.price{font-size:12px}.add{padding:9px 8px;font-size:10px}}</style>
+@media(max-width:620px){.topbar{font-size:8px;letter-spacing:1.5px}.nav{padding:14px 16px;gap:10px}.brand{font-size:26px}.navlinks{gap:12px;font-size:10px}.cartbtn{padding:10px 11px;font-size:10px}.hero-inner{display:flex;flex-direction:column;align-items:stretch;padding:48px 20px 36px;gap:30px}h1{font-size:53px;letter-spacing:-2px}.hero p{font-size:13px}.hero-caption{margin-top:28px}.hero-art{min-height:290px;width:100%;max-width:430px;margin:auto}.art-back{height:245px;width:67%;right:7%}.art-front{height:225px;width:62%;left:3%}.art-back strong,.art-front strong{font-size:34px}.art-stamp{width:62px;height:62px;font-size:20px}.trust{padding:16px 20px;grid-template-columns:1fr;gap:3px}.trust div{padding:12px 5px}main{margin:42px auto;padding:0 16px}.section-head h2{font-size:29px}.controls{grid-template-columns:1fr 1fr}.controls input{grid-column:1/-1}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo{height:155px}.product-body{padding:11px}.product h3{font-size:14px}.price{font-size:12px}.add{padding:9px 8px;font-size:10px}}
+
+/* RÉCAPITULATIF PREMIUM PRIN'T'S */
+.recap-modal{
+ position:fixed;inset:0;z-index:100;
+ display:none;align-items:center;justify-content:center;
+ padding:18px;background:rgba(9,17,32,.78);
+ backdrop-filter:blur(7px);
+}
+.recap-modal.open{display:flex}
+.recap-card{
+ width:100%;max-width:520px;max-height:90vh;overflow:auto;
+ background:#fbfaf6;border:1px solid #d6b15e;
+ border-radius:5px;box-shadow:0 25px 80px rgba(0,0,0,.35);
+ color:#1d2636;
+}
+.recap-top{
+ background:#101b33;color:white;text-align:center;
+ padding:27px 22px 23px;border-bottom:3px solid #d6b15e;
+}
+.recap-brand{font-size:25px;font-weight:900;letter-spacing:-1px}
+.recap-brand span{color:#d6b15e}
+.recap-kicker{
+ color:#d6b15e;font-size:9px;letter-spacing:3px;
+ font-weight:bold;margin-top:12px;
+}
+.recap-heading{font-family:Georgia,serif;font-size:25px;margin:9px 0 5px}
+.recap-subtitle{font-size:11px;color:#d5dbea}
+.recap-content{padding:22px}
+.recap-section-title{
+ font-size:10px;letter-spacing:1.7px;font-weight:900;
+ color:#9a7936;text-transform:uppercase;margin:0 0 12px;
+}
+.recap-product{
+ display:flex;justify-content:space-between;gap:12px;
+ padding:13px 0;border-bottom:1px solid #e8e3d8;
+ font-size:12px;line-height:1.5;
+}
+.recap-product-name{font-weight:bold;color:#18243a}
+.recap-product-meta{color:#7c8490;font-size:11px}
+.recap-product-price{font-weight:bold;white-space:nowrap}
+.recap-summary{
+ background:#f1eee6;padding:15px;margin-top:18px;
+ border:1px solid #e5dece;
+}
+.recap-line{
+ display:flex;justify-content:space-between;gap:12px;
+ padding:6px 0;font-size:12px;
+}
+.recap-grand{
+ border-top:1px solid #d5c9ae;margin-top:8px;padding-top:13px;
+ font-weight:900;font-size:15px;color:#101b33;
+}
+.recap-destination{
+ margin-top:18px;padding:14px;border-left:3px solid #d6b15e;
+ background:#fff;font-size:12px;line-height:1.7;
+}
+.recap-note{
+ margin-top:17px;font-size:10px;line-height:1.6;
+ color:#777f8d;text-align:center;
+}
+.recap-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:19px}
+.recap-action{
+ border:0;padding:13px 9px;font-size:11px;font-weight:bold;
+ border-radius:3px;
+}
+.recap-copy{background:#101b33;color:white}
+.recap-whatsapp{background:#d6b15e;color:#101b33}
+.recap-close{
+ display:block;width:100%;margin-top:9px;padding:11px;
+ background:transparent;border:1px solid #d8d3c8;
+ color:#596273;font-size:11px;
+}
+@media(max-width:420px){
+ .recap-content{padding:17px}
+ .recap-heading{font-size:22px}
+ .recap-actions{grid-template-columns:1fr}
+}
+ 
+</style>
 </head>
 <body>
 
@@ -289,6 +368,61 @@ footer{background:#292720;margin-top:75px}footer .brand{color:#f7f3eb}footer .br
 <button class="checkout" id="checkout">Vérifier ma demande</button>
 <p style="font-size:10px;color:#8a94a4;line-height:1.5">Cette version est une vitrine de démonstration. Aucun paiement ni commande réelle n’est effectué.</p>
 </aside>
+
+<div class="recap-modal" id="recapModal">
+ <div class="recap-card">
+  <div class="recap-top">
+   <div class="recap-brand">PrinT<span>’</span>s</div>
+   <div class="recap-kicker">L’ART DU QUOTIDIEN</div>
+   <div class="recap-heading">Votre sélection</div>
+   <div class="recap-subtitle">Récapitulatif de votre panier</div>
+  </div>
+
+  <div class="recap-content">
+   <div class="recap-section-title">Détail des articles</div>
+   <div id="recapItems"></div>
+
+   <div class="recap-summary">
+    <div class="recap-line">
+     <span>Sous-total des articles</span>
+     <b id="recapSubtotal">0 FCFA</b>
+    </div>
+    <div class="recap-line">
+     <span>Livraison</span>
+     <b>À confirmer</b>
+    </div>
+    <div class="recap-line recap-grand">
+     <span>Total définitif</span>
+     <span>À confirmer</span>
+    </div>
+   </div>
+
+   <div class="recap-destination">
+    <b>DESTINATION DE LIVRAISON</b>
+    <div id="recapDestination"></div>
+   </div>
+
+   <div class="recap-note">
+    Disponibilité et frais de livraison à confirmer.
+    Ce récapitulatif ne constitue pas une commande.
+    Aucun paiement n’est effectué.
+   </div>
+
+   <div class="recap-actions">
+    <button class="recap-action recap-copy" id="copyRecap">
+     Copier le récapitulatif
+    </button>
+    <button class="recap-action recap-whatsapp" id="shareRecap">
+     Partager sur WhatsApp
+    </button>
+   </div>
+
+   <button class="recap-close" id="closeRecap">
+    Fermer le récapitulatif
+   </button>
+  </div>
+ </div>
+</div>
 
 <div class="gallery-modal" id="galleryModal">
 <div class="gallery-box">
@@ -968,6 +1102,9 @@ $("next").onclick=()=>{
 };
 
 
+
+let currentRecapText = "";
+
 $("checkout").onclick=()=>{
  const entries=Object.entries(cart);
  const destination=$("deliveryDestination").value.trim();
@@ -985,38 +1122,87 @@ $("checkout").onclick=()=>{
 
  let total=0;
 
- const details=entries.map(([id,q])=>{
+ const validEntries=entries.map(([id,q])=>{
   const p=productsData.find(x=>x.id===Number(id));
+  return p?{p,q}:null;
+ }).filter(Boolean);
 
-  if(!p)return "";
-
+ const itemsHtml=validEntries.map(({p,q})=>{
   const subtotal=p.price*q;
   total+=subtotal;
 
-  return `• ${p.name}\n  Quantité : ${q}\n  Prix : ${money(subtotal)}`;
- }).filter(Boolean).join("\n\n");
+  const safeName=p.name.replace(/[&<>"']/g,c=>({
+   "&":"&amp;","<":"&lt;",">":"&gt;",
+   '"':"&quot;","'":"&#39;"
+  }[c]));
 
- const recap=
- `RÉCAPITULATIF DE VOTRE PANIER\n\n`+
+  return `
+   <div class="recap-product">
+    <div>
+     <div class="recap-product-name">${safeName}</div>
+     <div class="recap-product-meta">
+      Quantité : ${q} × ${money(p.price)}
+     </div>
+    </div>
+    <div class="recap-product-price">${money(subtotal)}</div>
+   </div>`;
+ }).join("");
+
+ $("recapItems").innerHTML=itemsHtml;
+ $("recapSubtotal").textContent=money(total);
+ $("recapDestination").textContent=destination;
+
+ const details=validEntries.map(({p,q})=>
+  `- ${p.name} | Quantité : ${q} | ${money(p.price*q)}`
+ ).join("\n");
+
+ currentRecapText=
+ `PrinT’s — RÉCAPITULATIF DU PANIER\n\n`+
  `${details}\n\n`+
  `Sous-total : ${money(total)}\n`+
  `Livraison : À confirmer\n`+
- `Total définitif : À confirmer\n\n`+
+ `Total définitif : À confirmer\n`+
  `Destination : ${destination}\n\n`+
- `La disponibilité et les frais de livraison doivent être confirmés avant toute commande.`;
+ `Disponibilité et livraison à confirmer. `+
+ `Ceci n'est pas une commande confirmée.`;
 
- const confirmation=confirm(
-  recap+"\n\nSouhaitez-vous vérifier cette demande ?"
- );
-
- if(!confirmation)return;
-
- alert(
-  "Votre demande est prête à être vérifiée !\n\n"+
-  "Aucune commande ni aucun paiement n'a été enregistré.\n"+
-  "Les informations restent à confirmer auprès des fournisseurs."
- );
+ $("recapModal").classList.add("open");
 };
+
+$("closeRecap").onclick=()=>{
+ $("recapModal").classList.remove("open");
+};
+
+$("recapModal").onclick=e=>{
+ if(e.target===$("recapModal")){
+  $("recapModal").classList.remove("open");
+ }
+};
+
+$("copyRecap").onclick=async()=>{
+ try{
+  if(navigator.clipboard && window.isSecureContext){
+   await navigator.clipboard.writeText(currentRecapText);
+  }else{
+   const area=document.createElement("textarea");
+   area.value=currentRecapText;
+   document.body.appendChild(area);
+   area.select();
+   document.execCommand("copy");
+   area.remove();
+  }
+  alert("Récapitulatif copié avec succès !");
+ }catch(e){
+  alert("Copie impossible. Réessaie ou partage sur WhatsApp.");
+ }
+};
+
+$("shareRecap").onclick=()=>{
+ const url="https://wa.me/?text="+
+  encodeURIComponent(currentRecapText);
+ window.open(url,"_blank");
+};
+
 
 
 renderChips();
