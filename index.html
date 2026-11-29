@@ -256,9 +256,31 @@ footer{background:#292720;margin-top:75px}footer .brand{color:#f7f3eb}footer .br
 <div class="overlay" id="overlay"></div>
 <aside class="drawer" id="drawer">
 <div class="drawer-head"><h2 style="margin:0;color:var(--navy)">Votre panier</h2><button class="close" id="closeCart">Fermer</button></div>
-<div class="cart-items" id="cartItems"></div>
-<div class="cart-total"><span>Total indicatif</span><span id="cartTotal">0 FCFA</span></div>
-<button class="checkout" id="checkout">Commande bientôt disponible</button>
+<div style="padding:14px 0;border-top:1px solid var(--line)">
+  <label for="deliveryDestination" style="display:block;font-size:12px;font-weight:bold;margin-bottom:7px">
+    Destination de livraison
+  </label>
+  <input id="deliveryDestination" type="text"
+    placeholder="Commune et quartier"
+    style="width:100%;padding:12px;border:1px solid var(--line);border-radius:2px;background:white">
+</div>
+
+<div class="cart-total">
+  <span>Sous-total des produits</span>
+  <span id="cartTotal">0 FCFA</span>
+</div>
+
+<div style="display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px">
+  <span>Frais de livraison</span>
+  <b id="deliveryFee">À confirmer</b>
+</div>
+
+<div style="display:flex;justify-content:space-between;gap:12px;padding:14px 0;font-weight:900">
+  <span>Total à payer</span>
+  <span id="grandTotal">À confirmer</span>
+</div>
+
+<button class="checkout" id="checkout">Vérifier ma demande</button>
 <p style="font-size:10px;color:#8a94a4;line-height:1.5">Cette version est une vitrine de démonstration. Aucun paiement ni commande réelle n’est effectué.</p>
 </aside>
 
@@ -848,6 +870,8 @@ function renderCart(){
  );
 
  $("cartTotal").textContent=money(total);
+$("deliveryFee").textContent=entries.length?"À confirmer":"—";
+$("grandTotal").textContent=entries.length?"À confirmer":"0 FCFA";
 
  document.querySelectorAll("[data-dec]").forEach(b=>{
   b.onclick=()=>{
@@ -909,7 +933,19 @@ $("next").onclick=()=>{
 };
 
 $("checkout").onclick=()=>{
- alert("La commande sera activée après validation des fournisseurs, des prix et des modalités de livraison.");
+ const destination=$("deliveryDestination").value.trim();
+
+ if(!Object.keys(cart).length){
+  alert("Votre panier est vide.");
+  return;
+ }
+
+ if(!destination){
+  alert("Veuillez indiquer votre commune et votre quartier pour vérifier les frais de livraison.");
+  return;
+ }
+
+ alert("Votre panier est prêt. Les frais de livraison, la disponibilité et le prix final doivent encore être confirmés auprès des fournisseurs. Aucune commande ni aucun paiement n’est enregistré pour le moment.");
 };
 
 renderChips();
