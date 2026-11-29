@@ -264,7 +264,10 @@ footer{background:#292720;margin-top:75px}footer .brand{color:#f7f3eb}footer .br
     placeholder="Commune et quartier"
     style="width:100%;padding:12px;border:1px solid var(--line);border-radius:2px;background:white">
 </div>
-
+<button id="clearCart"
+ style="width:100%;padding:10px;margin:12px 0;background:#fff;border:1px solid #ddd;color:#b33;cursor:pointer">
+ Vider le panier
+</button>
 <div class="cart-total">
   <span>Sous-total des produits</span>
   <span id="cartTotal">0 FCFA</span>
@@ -840,38 +843,47 @@ function addToCart(id){
  openDrawer();
 }
 
+
 function renderCart(){
  let entries=Object.entries(cart);
 
  $("cartCount").textContent=
- entries.reduce((s,[id,q])=>s+q,0);
+  entries.reduce((s,[id,q])=>s+q,0);
 
  $("cartItems").innerHTML=entries.length
  ?entries.map(([id,q])=>{
   let p=productsData.find(x=>x.id===Number(id));
+
   return `
-   <div class="cart-row">
-    <div>
+   <div class="cart-row" style="align-items:center">
+    <div style="flex:1;min-width:0">
      <b>${p.name}</b>
+
      <div class="qty">
-      <button data-dec="${id}">−</button>
+      <button data-dec="${id}" aria-label="Diminuer">−</button>
       <span>${q}</span>
-      <button data-inc="${id}">+</button>
+      <button data-inc="${id}" aria-label="Augmenter">+</button>
      </div>
+
+     <button data-remove="${id}"
+      style="border:0;background:none;color:#b33;padding:7px 0;cursor:pointer;font-size:12px">
+      Supprimer
+     </button>
     </div>
+
     <b>${money(p.price*q)}</b>
    </div>`;
  }).join("")
  :`<p style="color:#8490a2;text-align:center;padding:35px 0">
- Votre panier est vide.</p>`;
+  Votre panier est vide.</p>`;
 
  let total=entries.reduce((s,[id,q])=>
   s+productsData.find(x=>x.id===Number(id)).price*q,0
  );
 
  $("cartTotal").textContent=money(total);
-$("deliveryFee").textContent=entries.length?"À confirmer":"—";
-$("grandTotal").textContent=entries.length?"À confirmer":"0 FCFA";
+ $("deliveryFee").textContent=entries.length?"À confirmer":"—";
+ $("grandTotal").textContent=entries.length?"À confirmer":"0 FCFA";
 
  document.querySelectorAll("[data-dec]").forEach(b=>{
   b.onclick=()=>{
@@ -889,7 +901,27 @@ $("grandTotal").textContent=entries.length?"À confirmer":"0 FCFA";
    renderCart();
   };
  });
+
+ document.querySelectorAll("[data-remove]").forEach(b=>{
+  b.onclick=()=>{
+   let id=b.dataset.remove;
+   delete cart[id];
+   renderCart();
+  };
+ });
+
+ const clearButton=$("clearCart");
+ if(clearButton){
+  clearButton.onclick=()=>{
+   if(!Object.keys(cart).length)return;
+   if(confirm("Voulez-vous vraiment vider votre panier ?")){
+    cart={};
+    renderCart();
+   }
+  };
+ }
 }
+
 
 function openDrawer(){
  $("drawer").classList.add("open");
