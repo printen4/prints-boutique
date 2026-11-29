@@ -967,21 +967,57 @@ $("next").onclick=()=>{
  window.scrollTo({top:$("catalogue").offsetTop-90,behavior:"smooth"});
 };
 
+
 $("checkout").onclick=()=>{
+ const entries=Object.entries(cart);
  const destination=$("deliveryDestination").value.trim();
 
- if(!Object.keys(cart).length){
+ if(!entries.length){
   alert("Votre panier est vide.");
   return;
  }
 
  if(!destination){
-  alert("Veuillez indiquer votre commune et votre quartier pour vérifier les frais de livraison.");
+  alert("Veuillez indiquer votre commune et votre quartier.");
+  $("deliveryDestination").focus();
   return;
  }
 
- alert("Votre panier est prêt. Les frais de livraison, la disponibilité et le prix final doivent encore être confirmés auprès des fournisseurs. Aucune commande ni aucun paiement n’est enregistré pour le moment.");
+ let total=0;
+
+ const details=entries.map(([id,q])=>{
+  const p=productsData.find(x=>x.id===Number(id));
+
+  if(!p)return "";
+
+  const subtotal=p.price*q;
+  total+=subtotal;
+
+  return `• ${p.name}\n  Quantité : ${q}\n  Prix : ${money(subtotal)}`;
+ }).filter(Boolean).join("\n\n");
+
+ const recap=
+ `RÉCAPITULATIF DE VOTRE PANIER\n\n`+
+ `${details}\n\n`+
+ `Sous-total : ${money(total)}\n`+
+ `Livraison : À confirmer\n`+
+ `Total définitif : À confirmer\n\n`+
+ `Destination : ${destination}\n\n`+
+ `La disponibilité et les frais de livraison doivent être confirmés avant toute commande.`;
+
+ const confirmation=confirm(
+  recap+"\n\nSouhaitez-vous vérifier cette demande ?"
+ );
+
+ if(!confirmation)return;
+
+ alert(
+  "Votre demande est prête à être vérifiée !\n\n"+
+  "Aucune commande ni aucun paiement n'a été enregistré.\n"+
+  "Les informations restent à confirmer auprès des fournisseurs."
+ );
 };
+
 
 renderChips();
 renderProducts();
