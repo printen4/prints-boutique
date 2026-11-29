@@ -3,57 +3,43 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101b33">
-<meta name="description" content="PrinT’s, votre boutique en ligne : découvrez une sélection d'articles pratiques pour le quotidien.">
-<title>PrinT’s | Le bon produit, au bon endroit</title>
-
+<meta name="description" content="PrinT’s, boutique en ligne d'articles pratiques pour le quotidien.">
+<title>PrinT’s | Boutique en ligne</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-
 <style>
-:root{
- --navy:#101b33;--navy2:#1b2c4a;--gold:#d6b15e;
- --cream:#faf9f6;--white:#fff;--ink:#202638;
- --muted:#788093;--line:#e9eaf0;--soft:#f0eee8;
- --shadow:0 12px 35px rgba(16,27,51,.09);
-}
+:root{--navy:#101b33;--navy2:#1b2c4a;--gold:#d6b15e;--cream:#faf9f6;--white:#fff;--ink:#202638;--muted:#788093;--line:#e9eaf0;--shadow:0 12px 35px #101b3317}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}
-button,input,select{font:inherit}
-button{cursor:pointer}
-a{text-decoration:none;color:inherit}
-.topbar{background:var(--navy);color:white;text-align:center;padding:9px 12px;font-size:12px;letter-spacing:.4px}
+button,input,select{font:inherit}button{cursor:pointer}a{text-decoration:none;color:inherit}
+.topbar{background:var(--navy);color:white;text-align:center;padding:9px;font-size:12px}
 .topbar span{color:var(--gold);font-weight:800}
-header{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 3px 20px #101b330c}
-.nav{max-width:1200px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.logo{font-family:'Playfair Display',serif;font-size:30px;font-weight:800;color:var(--navy);letter-spacing:-1px}
+header{background:white;position:sticky;top:0;z-index:20;box-shadow:0 3px 20px #101b330c}
+.nav{max-width:1200px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font-family:'Playfair Display',serif;font-size:30px;font-weight:800;color:var(--navy)}
 .logo span{color:var(--gold)}
-.navlinks{display:flex;gap:27px;font-size:13px;font-weight:700;color:#4f5666}
-.navlinks a:hover{color:#b28b35}
-.navright{display:flex;align-items:center;gap:12px}
-.search{width:205px;border:1px solid var(--line);background:#f8f8f8;border-radius:30px;padding:11px 15px;outline:none;font-size:12px}
-.search:focus{border-color:var(--gold)}
-.cartbtn{border:0;background:var(--navy);color:white;border-radius:30px;padding:11px 17px;font-weight:700;font-size:12px}
-.cartbtn b{background:var(--gold);color:var(--navy);border-radius:50%;padding:3px 7px;margin-left:5px}
+.navlinks{display:flex;gap:24px;font-size:13px;font-weight:700;color:#4f5666}
+.navright{display:flex;gap:10px;align-items:center}
+.search{width:190px;border:1px solid var(--line);background:#f8f8f8;border-radius:30px;padding:11px 14px;outline:none;font-size:12px}
+.cartbtn{border:0;background:var(--navy);color:white;border-radius:30px;padding:11px 16px;font-size:12px;font-weight:700}
+.cartbtn b{background:var(--gold);color:var(--navy);border-radius:50%;padding:3px 7px}
 .hero{max-width:1200px;margin:25px auto 0;padding:0 22px}
-.hero-inner{min-height:420px;border-radius:24px;overflow:hidden;background:linear-gradient(90deg,rgba(11,22,43,.96) 0%,rgba(11,22,43,.82) 48%,rgba(11,22,43,.08) 100%),url('https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=1800&q=85') center/cover;display:flex;align-items:center;padding:55px 7%}
+.hero-inner{min-height:420px;border-radius:24px;background:linear-gradient(90deg,#0b162bf2,#0b162bbd 48%,#0b162b08),url('https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=1800&q=85') center/cover;display:flex;align-items:center;padding:55px 7%}
 .hero-copy{max-width:510px;color:white}
-.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+.eyebrow,.kicker{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
 .hero h1{font-family:'Playfair Display',serif;font-size:clamp(38px,5vw,64px);line-height:1.08;margin:18px 0}
-.hero p{color:#e0e4eb;line-height:1.8;font-size:14px;max-width:410px}
-.goldbtn{display:inline-block;margin-top:19px;background:var(--gold);color:var(--navy);border:0;border-radius:30px;padding:15px 25px;font-weight:800;font-size:12px}
-.goldbtn:hover{background:#f0d18a;transform:translateY(-2px)}
+.hero p{color:#e0e4eb;line-height:1.8;font-size:14px}
+.goldbtn{display:inline-block;margin-top:18px;background:var(--gold);color:var(--navy);border:0;border-radius:30px;padding:14px 23px;font-weight:800;font-size:12px}
 .benefits{max-width:1160px;margin:25px auto;padding:0 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.benefit{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px;display:flex;align-items:center;gap:12px}
+.benefit{background:white;border:1px solid var(--line);border-radius:13px;padding:17px;display:flex;align-items:center;gap:12px}
 .benefit-icon{width:39px;height:39px;border-radius:12px;background:#f5f0e4;display:grid;place-items:center;font-size:19px}
-.benefit strong{display:block;font-size:12px}
-.benefit small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
-.section{max-width:1200px;margin:60px auto;padding:0 22px}
-.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:25px;gap:15px}
-.kicker{color:#b28b35;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.benefit strong{display:block;font-size:12px}.benefit small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.section{max-width:1200px;margin:58px auto;padding:0 22px}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:24px;gap:15px}
 .section h2{font-family:'Playfair Display',serif;color:var(--navy);font-size:34px;margin:8px 0 0}
 .subtext{color:var(--muted);font-size:13px;margin-top:8px}
 .categories{display:grid;grid-template-columns:repeat(6,1fr);gap:13px}
@@ -61,15 +47,13 @@ header{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 3px 20px #1
 .cat:hover,.cat.active{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--gold)}
 .cat img{width:100%;height:112px;object-fit:cover;display:block}
 .cat strong{display:block;padding:13px 5px;font-size:11px;color:var(--navy)}
-.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.toolbar select{border:1px solid var(--line);background:white;border-radius:30px;padding:10px 13px;font-size:11px;color:var(--ink)}
+.toolbar select{border:1px solid var(--line);background:white;border-radius:30px;padding:10px 13px;font-size:11px}
 .products{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.product{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.25s;position:relative}
+.product{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.25s}
 .product:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
-.product-img{height:220px;position:relative;background:#f0eee8;overflow:hidden}
-.product-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.product-img{height:220px;background:#f0eee8;overflow:hidden;cursor:pointer}
+.product-img img{width:100%;height:100%;object-fit:cover;transition:.5s}
 .product:hover .product-img img{transform:scale(1.06)}
-.tag{position:absolute;top:12px;left:12px;background:#fff;border-radius:30px;padding:6px 10px;font-size:9px;font-weight:800;color:var(--navy)}
 .product-info{padding:15px}
 .product-cat{color:#a48645;text-transform:uppercase;letter-spacing:1px;font-size:9px;font-weight:800}
 .product h3{font-size:13px;margin:8px 0;color:var(--navy)}
@@ -77,10 +61,9 @@ header{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 3px 20px #1
 .product-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:14px;gap:8px}
 .price{font-weight:800;color:var(--navy);font-size:15px}
 .add{border:0;background:var(--navy);color:white;border-radius:30px;padding:10px 13px;font-size:10px;font-weight:700}
-.add:hover{background:#263e65}
 .empty{grid-column:1/-1;text-align:center;padding:50px;color:var(--muted)}
 .about{background:var(--navy);color:white;border-radius:22px;padding:42px;display:grid;grid-template-columns:1.2fr 1fr;gap:35px;align-items:center}
-.about h2{font-family:'Playfair Display',serif;font-size:35px;margin:10px 0}
+.about h2{font-family:'Playfair Display',serif;font-size:35px;margin:10px 0;color:white}
 .about p{font-size:13px;line-height:1.9;color:#d1d7e1}
 .about-visual{height:240px;border-radius:16px;background:url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=85') center/cover}
 footer{background:#0b1427;color:white;margin-top:65px;padding:45px 22px 20px}
@@ -97,8 +80,7 @@ footer a{display:block}
 .close{border:0;background:#f1f1f1;border-radius:50%;width:35px;height:35px;font-size:18px}
 .cart-item{display:flex;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);align-items:center}
 .cart-item img{width:65px;height:65px;object-fit:cover;border-radius:10px}
-.cart-item-info{flex:1}
-.cart-item-info strong{display:block;font-size:12px}
+.cart-item-info{flex:1}.cart-item-info strong{display:block;font-size:12px}
 .cart-item-info small{color:var(--muted);font-size:11px}
 .qty{display:flex;align-items:center;gap:8px;margin-top:7px}
 .qty button{border:1px solid var(--line);background:white;border-radius:6px;width:24px;height:24px}
@@ -110,256 +92,226 @@ footer a{display:block}
 .modal.show{display:flex}
 .modalbox{background:white;width:min(750px,100%);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;position:relative}
 .modalbox img{width:100%;height:100%;min-height:330px;object-fit:cover}
-.modaltext{padding:35px}
-.modaltext h2{font-family:'Playfair Display',serif;color:var(--navy)}
+.modaltext{padding:35px}.modaltext h2{font-family:'Playfair Display',serif;color:var(--navy)}
 .modaltext p{font-size:13px;color:var(--muted);line-height:1.8}
-.modaltext .price{font-size:22px}
-.formfield{width:100%;padding:13px;border:1px solid var(--line);border-radius:9px;margin:7px 0 12px;font-size:12px}
-@media(max-width:850px){
- .navlinks{display:none}.categories{grid-template-columns:repeat(3,1fr)}
- .products{grid-template-columns:repeat(2,1fr)}.product-img{height:190px}
- .hero-inner{min-height:370px}.benefits{grid-template-columns:1fr}
-}
-@media(max-width:520px){
- .nav{padding:13px 14px;gap:8px}.logo{font-size:25px}
- .search{width:120px;padding:10px}.cartbtn{padding:10px 12px}
- .hero{padding:0 12px}.hero-inner{padding:30px 23px;min-height:390px}
- .hero h1{font-size:42px}.section{padding:0 13px;margin:43px auto}
- .section h2{font-size:28px}.categories{gap:8px}
- .cat img{height:85px}.cat strong{font-size:10px}
- .products{gap:10px}.product-img{height:145px}
- .product-info{padding:11px}.product h3{font-size:12px}
- .product-desc{font-size:10px}.price{font-size:13px}
- .add{padding:9px;font-size:9px}
- .about{padding:25px;grid-template-columns:1fr}.about-visual{height:170px}
- .footer-inner{grid-template-columns:1fr 1fr}.footer-inner>div:first-child{grid-column:1/-1}
- .modalbox{grid-template-columns:1fr;max-height:90vh;overflow:auto}
- .modalbox img{height:210px;min-height:0}.modaltext{padding:22px}
-}
+@media(max-width:850px){.navlinks{display:none}.categories{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(2,1fr)}.product-img{height:190px}.hero-inner{min-height:370px}.benefits{grid-template-columns:1fr}}
+@media(max-width:520px){.nav{padding:13px 14px}.logo{font-size:25px}.search{width:115px;padding:10px}.cartbtn{padding:10px 12px}.hero{padding:0 12px}.hero-inner{padding:30px 23px;min-height:390px}.hero h1{font-size:42px}.section{padding:0 13px;margin:43px auto}.section h2{font-size:28px}.categories{gap:8px}.cat img{height:85px}.cat strong{font-size:10px}.products{gap:10px}.product-img{height:145px}.product-info{padding:11px}.product h3{font-size:12px}.product-desc{font-size:10px}.price{font-size:13px}.add{padding:9px;font-size:9px}.about{padding:25px;grid-template-columns:1fr}.about-visual{height:170px}.footer-inner{grid-template-columns:1fr 1fr}.footer-inner>div:first-child{grid-column:1/-1}.modalbox{grid-template-columns:1fr;max-height:90vh;overflow:auto}.modalbox img{height:210px;min-height:0}.modaltext{padding:22px}}
 </style>
 </head>
-
 <body>
 <div class="topbar">Bienvenue chez <span>PrinT’s</span> — Le bon produit, au bon endroit.</div>
-
-<header>
- <div class="nav">
-  <a class="logo" href="#">PrinT<span>’s.</span></a>
-  <nav class="navlinks">
-   <a href="#accueil">Accueil</a>
-   <a href="#categories">Catégories</a>
-   <a href="#boutique">Boutique</a>
-   <a href="#apropos">À propos</a>
-  </nav>
-  <div class="navright">
-   <input id="search" class="search" placeholder="Rechercher..." aria-label="Rechercher un produit">
-   <button class="cartbtn" onclick="openCart()">Panier <b id="cartCount">0</b></button>
-  </div>
- </div>
-</header>
+<header><div class="nav">
+<a class="logo" href="#">PrinT<span>’s.</span></a>
+<nav class="navlinks"><a href="#accueil">Accueil</a><a href="#categories">Catégories</a><a href="#boutique">Boutique</a><a href="#apropos">À propos</a></nav>
+<div class="navright"><input id="search" class="search" placeholder="Rechercher..." aria-label="Rechercher un produit"><button class="cartbtn" onclick="openCart()">Panier <b id="cartCount">0</b></button></div>
+</div></header>
 
 <main>
-<section class="hero" id="accueil">
- <div class="hero-inner">
-  <div class="hero-copy">
-   <div class="eyebrow">L'univers PrinT’s</div>
-   <h1>Le quotidien mérite mieux.</h1>
-   <p>Découvrez une sélection d'articles pratiques, élégants et accessibles pour accompagner chaque moment de votre journée.</p>
-   <a href="#boutique" class="goldbtn">DÉCOUVRIR LA BOUTIQUE →</a>
-  </div>
- </div>
-</section>
+<section class="hero" id="accueil"><div class="hero-inner"><div class="hero-copy">
+<div class="eyebrow">L'univers PrinT’s</div><h1>Le quotidien mérite mieux.</h1>
+<p>Découvrez une sélection d'articles pratiques, élégants et accessibles pour accompagner chaque moment de votre journée.</p>
+<a href="#boutique" class="goldbtn">DÉCOUVRIR LA BOUTIQUE →</a>
+</div></div></section>
 
 <section class="benefits">
- <div class="benefit"><div class="benefit-icon">✦</div><div><strong>Une sélection variée</strong><small>Des idées pour tous les jours</small></div></div>
- <div class="benefit"><div class="benefit-icon">♡</div><div><strong>Une expérience simple</strong><small>Parcourez et choisissez facilement</small></div></div>
- <div class="benefit"><div class="benefit-icon">➜</div><div><strong>Commande par WhatsApp</strong><small>Échange direct pour votre demande</small></div></div>
+<div class="benefit"><div class="benefit-icon">✦</div><div><strong>Une sélection variée</strong><small>Des idées pour tous les jours</small></div></div>
+<div class="benefit"><div class="benefit-icon">♡</div><div><strong>Une expérience simple</strong><small>Parcourez et choisissez facilement</small></div></div>
+<div class="benefit"><div class="benefit-icon">➜</div><div><strong>Commande par WhatsApp</strong><small>Échange direct pour votre demande</small></div></div>
 </section>
 
 <section class="section" id="categories">
- <div class="section-head"><div><div class="kicker">Explorez notre univers</div><h2>Nos catégories</h2><p class="subtext">Trouvez facilement ce que vous recherchez.</p></div></div>
- <div class="categories" id="categoryList"></div>
+<div class="section-head"><div><div class="kicker">Explorez notre univers</div><h2>Nos catégories</h2><p class="subtext">Trouvez facilement ce que vous recherchez.</p></div></div>
+<div class="categories" id="categoryList"></div>
 </section>
 
 <section class="section" id="boutique">
- <div class="section-head">
-  <div><div class="kicker">La sélection PrinT’s</div><h2>Notre boutique</h2><p class="subtext">Découvrez nos articles et trouvez votre prochain coup de cœur.</p></div>
-  <div class="toolbar"><select id="sort"><option value="default">Trier par défaut</option><option value="low">Prix croissant</option><option value="high">Prix décroissant</option><option value="name">Nom A-Z</option></select></div>
- </div>
- <div class="products" id="productList"></div>
+<div class="section-head"><div><div class="kicker">La sélection PrinT’s</div><h2>Notre boutique</h2><p class="subtext">Découvrez nos articles et trouvez votre prochain coup de cœur.</p></div>
+<div class="toolbar"><select id="sort"><option value="default">Trier par défaut</option><option value="low">Prix croissant</option><option value="high">Prix décroissant</option><option value="name">Nom A-Z</option></select></div></div>
+<div class="products" id="productList"></div>
 </section>
 
-<section class="section" id="apropos">
- <div class="about">
-  <div><div class="eyebrow">Notre philosophie</div><h2>Bienvenue dans l'univers PrinT’s.</h2><p>PrinT’s est une boutique généraliste pensée pour réunir, dans un seul espace, des articles pratiques pour les études, la maison, la cuisine, les loisirs et le quotidien.</p><p>Notre ambition : rendre votre expérience de recherche et de commande aussi simple qu'agréable.</p><a href="#boutique" class="goldbtn">EXPLORER LES PRODUITS</a></div>
-  <div class="about-visual"></div>
- </div>
-</section>
+<section class="section" id="apropos"><div class="about">
+<div><div class="eyebrow">Notre philosophie</div><h2>Bienvenue dans l'univers PrinT’s.</h2>
+<p>PrinT’s est une boutique généraliste pensée pour réunir, dans un seul espace, des articles pratiques pour les études, la maison, la cuisine, les loisirs et le quotidien.</p>
+<p>Notre ambition : rendre votre expérience de recherche et de commande aussi simple qu'agréable.</p>
+<a href="#boutique" class="goldbtn">EXPLORER LES PRODUITS</a></div>
+<div class="about-visual"></div></div></section>
 </main>
 
-<footer>
- <div class="footer-inner">
-  <div><div class="logo" style="color:white">PrinT<span>’s.</span></div><p>Le bon produit, au bon endroit.<br>Une boutique généraliste pour les petits besoins et les grandes idées du quotidien.</p></div>
-  <div><h3>Navigation</h3><a href="#accueil">Accueil</a><a href="#categories">Catégories</a><a href="#boutique">Boutique</a><a href="#apropos">À propos</a></div>
-  <div><h3>Informations</h3><a href="#boutique">Nos produits</a><a href="#" onclick="alert('Pour toute question, contactez-nous via WhatsApp.')">Contact</a><a href="#" onclick="alert('Les modalités de livraison et de paiement seront confirmées lors de la commande.')">Livraison & paiement</a></div>
- </div>
- <div class="copyright">© 2026 PrinT’s — Tous droits réservés. Photos illustratives. Prix et disponibilité à confirmer.</div>
-</footer>
+<footer><div class="footer-inner">
+<div><div class="logo" style="color:white">PrinT<span>’s.</span></div><p>Le bon produit, au bon endroit.<br>Une boutique généraliste pour les petits besoins et les grandes idées du quotidien.</p></div>
+<div><h3>Navigation</h3><a href="#accueil">Accueil</a><a href="#categories">Catégories</a><a href="#boutique">Boutique</a><a href="#apropos">À propos</a></div>
+<div><h3>Informations</h3><a href="#boutique">Nos produits</a><a href="#" onclick="alert('Pour toute question, contactez-nous via WhatsApp.')">Contact</a><a href="#" onclick="alert('Les modalités de livraison et de paiement seront confirmées lors de la commande.')">Livraison & paiement</a></div>
+</div><div class="copyright">© 2026 PrinT’s — Tous droits réservés. Photos illustratives. Prix et disponibilité à confirmer.</div></footer>
 
-<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()">
- <div class="drawer">
-  <div class="drawer-head"><h2>Votre panier</h2><button class="close" onclick="closeCart()">×</button></div>
-  <div id="cartItems"></div>
-  <div class="total"><span>Total indicatif</span><span id="cartTotal">0 FCFA</span></div>
-  <button class="checkout" onclick="checkout()">CONTINUER SUR WHATSAPP</button>
-  <p class="note">Votre panier prépare une demande de commande. La disponibilité, le prix définitif, la livraison et le paiement seront confirmés avec vous avant toute validation.</p>
- </div>
-</div>
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><div class="drawer">
+<div class="drawer-head"><h2>Votre panier</h2><button class="close" onclick="closeCart()">×</button></div>
+<div id="cartItems"></div><div class="total"><span>Total indicatif</span><span id="cartTotal">0 FCFA</span></div>
+<button class="checkout" onclick="checkout()">CONTINUER SUR WHATSAPP</button>
+<p class="note">Votre panier prépare une demande de commande. La disponibilité, le prix définitif, la livraison et le paiement seront confirmés avec vous avant toute validation.</p>
+</div></div>
 
-<div class="modal" id="productModal" onclick="if(event.target===this)closeModal()">
- <div class="modalbox">
-  <img id="modalImg" src="" alt="Produit">
-  <div class="modaltext">
-   <button class="close" style="float:right" onclick="closeModal()">×</button>
-   <div class="kicker" id="modalCat"></div>
-   <h2 id="modalName"></h2>
-   <p id="modalDesc"></p>
-   <div class="price" id="modalPrice"></div>
-   <button class="goldbtn" onclick="addFromModal()">AJOUTER AU PANIER</button>
-  </div>
- </div>
-</div>
+<div class="modal" id="productModal" onclick="if(event.target===this)closeModal()"><div class="modalbox">
+<img id="modalImg" src="" alt="Produit"><div class="modaltext">
+<button class="close" style="float:right" onclick="closeModal()">×</button>
+<div class="kicker" id="modalCat"></div><h2 id="modalName"></h2><p id="modalDesc"></p>
+<div class="price" id="modalPrice"></div><button class="goldbtn" onclick="addFromModal()">AJOUTER AU PANIER</button>
+</div></div></div>
 
 <script>
-const WHATSAPP_NUMBER = "2290157218653";
+const WHATSAPP_NUMBER="2290157218653";
 
-const photos = {
- phone:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=80",
- office:"https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=700&q=80",
- home:"https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=700&q=80",
- daily:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80",
- kitchen:"https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=700&q=80",
- travel:"https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=700&q=80"
+const photoKeywords={
+"Support de téléphone":"mobile phone stand",
+"Coque de téléphone":"smartphone protective case",
+"Câble USB":"USB charging cable",
+"Écouteurs":"wireless earbuds",
+"Support pliable":"foldable phone holder",
+"Protection d'écran":"smartphone screen protector",
+"Support de voiture":"car phone mount",
+"Organisateur de câbles":"cable organizer",
+"Trousse scolaire":"pencil case stationery",
+"Pot à crayons":"pencil holder desk",
+"Corbeille à courrier":"office letter tray",
+"Cahier":"school notebook",
+"Classeur":"document binder",
+"Organisateur de bureau":"desk organizer",
+"Agrafeuse":"office stapler",
+"Lampe de bureau":"modern desk lamp",
+"Boîte de rangement":"plastic storage box",
+"Panier de rangement":"woven storage basket",
+"Organisateur de tiroir":"drawer organizer",
+"Porte-savon":"soap dish bathroom",
+"Crochets de rangement":"wall storage hooks",
+"Étagère de rangement":"storage shelf",
+"Pochette de rangement":"storage pouch",
+"Organisateur de cuisine":"kitchen storage organizer",
+"Gourde réutilisable":"reusable water bottle",
+"Portefeuille":"leather wallet",
+"Petit sac":"small handbag",
+"Porte-clés":"keychain",
+"Miroir de poche":"compact pocket mirror",
+"Trousse de voyage":"travel toiletry bag",
+"Parapluie":"umbrella",
+"Pochette de voyage":"travel organizer pouch",
+"Boîte alimentaire":"food storage container",
+"Bouteille isotherme":"insulated stainless steel bottle",
+"Planche à découper":"wooden cutting board",
+"Set de cuillères":"kitchen spoon set",
+"Égouttoir à vaisselle":"dish drying rack",
+"Moule de cuisine":"baking cake mold",
+"Bocal de conservation":"glass storage jar",
+"Organisateur d'épices":"spice rack organizer",
+"Sac à dos":"backpack",
+"Carnet de notes":"notebook journal",
+"Jeu de société":"board game",
+"Pochette pour documents":"document folder",
+"Tapis de pique-nique":"picnic blanket",
+"Masque de sommeil":"sleep eye mask",
+"Organisateur de valise":"packing cubes travel",
+"Porte-étiquette de bagage":"luggage tag"
 };
 
-const categories = [
- {name:"Téléphonie",image:photos.phone},
- {name:"Bureau et études",image:photos.office},
- {name:"Maison et rangement",image:photos.home},
- {name:"Accessoires du quotidien",image:photos.daily},
- {name:"Cuisine",image:photos.kitchen},
- {name:"Loisirs et voyage",image:photos.travel}
+function photo(name){
+ const word=photoKeywords[name]||name;
+ return "https://loremflickr.com/640/480/"+encodeURIComponent(word);
+}
+
+const categories=[
+{name:"Téléphonie",keyword:"smartphone accessories"},
+{name:"Bureau et études",keyword:"stationery desk"},
+{name:"Maison et rangement",keyword:"home storage"},
+{name:"Accessoires du quotidien",keyword:"everyday accessories"},
+{name:"Cuisine",keyword:"kitchen accessories"},
+{name:"Loisirs et voyage",keyword:"travel accessories"}
 ];
 
-const rawProducts = [
- ["Support de téléphone","Téléphonie",2500,"Un support pratique pour garder votre téléphone à portée de main.",photos.phone],
- ["Coque de téléphone","Téléphonie",2000,"Une coque de protection au style simple.",photos.phone],
- ["Câble USB","Téléphonie",1500,"Un câble pratique pour vos appareils compatibles.",photos.phone],
- ["Écouteurs","Téléphonie",3500,"Des écouteurs pour écouter vos contenus préférés.",photos.phone],
- ["Support pliable","Téléphonie",3000,"Un support compact pour bureau et déplacements.",photos.phone],
- ["Protection d'écran","Téléphonie",1500,"Une protection pour écran à choisir selon le modèle.",photos.phone],
- ["Support de voiture","Téléphonie",3500,"Un accessoire de maintien pour téléphone en voiture.",photos.phone],
- ["Organisateur de câbles","Téléphonie",1000,"Pour garder les câbles mieux organisés.",photos.phone],
-
- ["Trousse scolaire","Bureau et études",1500,"Une trousse pratique pour ranger les fournitures.",photos.office],
- ["Pot à crayons","Bureau et études",2000,"Un rangement simple pour votre espace de travail.",photos.office],
- ["Corbeille à courrier","Bureau et études",3000,"Pour classer vos documents et courriers.",photos.office],
- ["Cahier","Bureau et études",1000,"Un cahier pour les notes et les cours.",photos.office],
- ["Classeur","Bureau et études",2000,"Pour organiser et conserver vos documents.",photos.office],
- ["Organisateur de bureau","Bureau et études",3500,"Un espace mieux rangé pour vos accessoires.",photos.office],
- ["Agrafeuse","Bureau et études",1500,"Un accessoire utile pour les documents.",photos.office],
- ["Lampe de bureau","Bureau et études",5000,"Un éclairage d'appoint pour votre bureau.",photos.office],
-
- ["Boîte de rangement","Maison et rangement",3000,"Une boîte pratique pour ranger vos affaires.",photos.home],
- ["Panier de rangement","Maison et rangement",3500,"Un panier pour organiser votre intérieur.",photos.home],
- ["Organisateur de tiroir","Maison et rangement",2500,"Pour séparer et ranger les petits objets.",photos.home],
- ["Porte-savon","Maison et rangement",1000,"Un accessoire pratique pour la salle de bain.",photos.home],
- ["Crochets de rangement","Maison et rangement",1500,"Des crochets pour organiser certains objets.",photos.home],
- ["Étagère de rangement","Maison et rangement",7000,"Une solution de rangement pour votre intérieur.",photos.home],
- ["Pochette de rangement","Maison et rangement",2000,"Une pochette pour garder vos affaires ensemble.",photos.home],
- ["Organisateur de cuisine","Maison et rangement",4000,"Pour mieux organiser vos accessoires de cuisine.",photos.home],
-
- ["Gourde réutilisable","Accessoires du quotidien",2500,"Une gourde pratique pour vos déplacements.",photos.daily],
- ["Portefeuille","Accessoires du quotidien",3000,"Un accessoire pour ranger vos cartes et billets.",photos.daily],
- ["Petit sac","Accessoires du quotidien",4500,"Un sac compact pour vos sorties.",photos.daily],
- ["Porte-clés","Accessoires du quotidien",1000,"Un accessoire pour retrouver facilement vos clés.",photos.daily],
- ["Miroir de poche","Accessoires du quotidien",1500,"Un petit miroir facile à transporter.",photos.daily],
- ["Trousse de voyage","Accessoires du quotidien",3000,"Pour organiser vos petits accessoires.",photos.daily],
- ["Parapluie","Accessoires du quotidien",4000,"Un parapluie pratique pour les déplacements.",photos.daily],
- ["Pochette de voyage","Accessoires du quotidien",2500,"Pour ranger vos effets personnels.",photos.daily],
-
- ["Boîte alimentaire","Cuisine",2500,"Une boîte pour conserver et transporter des aliments.",photos.kitchen],
- ["Bouteille isotherme","Cuisine",4500,"Une bouteille pour vos boissons en déplacement.",photos.kitchen],
- ["Planche à découper","Cuisine",2500,"Un accessoire utile pour la préparation.",photos.kitchen],
- ["Set de cuillères","Cuisine",2000,"Un ensemble d'ustensiles de cuisine.",photos.kitchen],
- ["Égouttoir à vaisselle","Cuisine",5000,"Pour organiser le séchage de la vaisselle.",photos.kitchen],
- ["Moule de cuisine","Cuisine",3000,"Un moule pour vos préparations culinaires.",photos.kitchen],
- ["Bocal de conservation","Cuisine",2500,"Un bocal pour conserver certains aliments.",photos.kitchen],
- ["Organisateur d'épices","Cuisine",4000,"Pour ranger vos épices plus facilement.",photos.kitchen],
-
- ["Sac à dos","Loisirs et voyage",7000,"Un sac pratique pour les sorties et déplacements.",photos.travel],
- ["Carnet de notes","Loisirs et voyage",1500,"Un carnet pour noter vos idées.",photos.office],
- ["Jeu de société","Loisirs et voyage",5000,"Un jeu pour partager des moments de détente.",photos.travel],
- ["Pochette pour documents","Loisirs et voyage",2500,"Pour protéger et organiser vos documents.",photos.travel],
- ["Tapis de pique-nique","Loisirs et voyage",5000,"Un accessoire pour vos sorties en plein air.",photos.travel],
- ["Masque de sommeil","Loisirs et voyage",1500,"Un accessoire de confort pour le repos.",photos.travel],
- ["Organisateur de valise","Loisirs et voyage",3500,"Pour mieux organiser vos affaires en voyage.",photos.travel],
- ["Porte-étiquette de bagage","Loisirs et voyage",1500,"Pour identifier plus facilement vos bagages.",photos.travel]
+const rawProducts=[
+["Support de téléphone","Téléphonie",2500,"Un support pratique pour garder votre téléphone à portée de main."],
+["Coque de téléphone","Téléphonie",2000,"Une coque de protection au style simple."],
+["Câble USB","Téléphonie",1500,"Un câble pratique pour vos appareils compatibles."],
+["Écouteurs","Téléphonie",3500,"Des écouteurs pour écouter vos contenus préférés."],
+["Support pliable","Téléphonie",3000,"Un support compact pour bureau et déplacements."],
+["Protection d'écran","Téléphonie",1500,"Une protection pour écran à choisir selon le modèle."],
+["Support de voiture","Téléphonie",3500,"Un accessoire de maintien pour téléphone en voiture."],
+["Organisateur de câbles","Téléphonie",1000,"Pour garder les câbles mieux organisés."],
+["Trousse scolaire","Bureau et études",1500,"Une trousse pratique pour ranger les fournitures."],
+["Pot à crayons","Bureau et études",2000,"Un rangement simple pour votre espace de travail."],
+["Corbeille à courrier","Bureau et études",3000,"Pour classer vos documents et courriers."],
+["Cahier","Bureau et études",1000,"Un cahier pour les notes et les cours."],
+["Classeur","Bureau et études",2000,"Pour organiser et conserver vos documents."],
+["Organisateur de bureau","Bureau et études",3500,"Un espace mieux rangé pour vos accessoires."],
+["Agrafeuse","Bureau et études",1500,"Un accessoire utile pour les documents."],
+["Lampe de bureau","Bureau et études",5000,"Un éclairage d'appoint pour votre bureau."],
+["Boîte de rangement","Maison et rangement",3000,"Une boîte pratique pour ranger vos affaires."],
+["Panier de rangement","Maison et rangement",3500,"Un panier pour organiser votre intérieur."],
+["Organisateur de tiroir","Maison et rangement",2500,"Pour séparer et ranger les petits objets."],
+["Porte-savon","Maison et rangement",1000,"Un accessoire pratique pour la salle de bain."],
+["Crochets de rangement","Maison et rangement",1500,"Des crochets pour organiser certains objets."],
+["Étagère de rangement","Maison et rangement",7000,"Une solution de rangement pour votre intérieur."],
+["Pochette de rangement","Maison et rangement",2000,"Une pochette pour garder vos affaires ensemble."],
+["Organisateur de cuisine","Maison et rangement",4000,"Pour mieux organiser vos accessoires de cuisine."],
+["Gourde réutilisable","Accessoires du quotidien",2500,"Une gourde pratique pour vos déplacements."],
+["Portefeuille","Accessoires du quotidien",3000,"Un accessoire pour ranger vos cartes et billets."],
+["Petit sac","Accessoires du quotidien",4500,"Un sac compact pour vos sorties."],
+["Porte-clés","Accessoires du quotidien",1000,"Un accessoire pour retrouver facilement vos clés."],
+["Miroir de poche","Accessoires du quotidien",1500,"Un petit miroir facile à transporter."],
+["Trousse de voyage","Accessoires du quotidien",3000,"Pour organiser vos petits accessoires."],
+["Parapluie","Accessoires du quotidien",4000,"Un parapluie pratique pour les déplacements."],
+["Pochette de voyage","Accessoires du quotidien",2500,"Pour ranger vos effets personnels."],
+["Boîte alimentaire","Cuisine",2500,"Une boîte pour conserver et transporter des aliments."],
+["Bouteille isotherme","Cuisine",4500,"Une bouteille pour vos boissons en déplacement."],
+["Planche à découper","Cuisine",2500,"Un accessoire utile pour la préparation."],
+["Set de cuillères","Cuisine",2000,"Un ensemble d'ustensiles de cuisine."],
+["Égouttoir à vaisselle","Cuisine",5000,"Pour organiser le séchage de la vaisselle."],
+["Moule de cuisine","Cuisine",3000,"Un moule pour vos préparations culinaires."],
+["Bocal de conservation","Cuisine",2500,"Un bocal pour conserver certains aliments."],
+["Organisateur d'épices","Cuisine",4000,"Pour ranger vos épices plus facilement."],
+["Sac à dos","Loisirs et voyage",7000,"Un sac pratique pour les sorties et déplacements."],
+["Carnet de notes","Loisirs et voyage",1500,"Un carnet pour noter vos idées."],
+["Jeu de société","Loisirs et voyage",5000,"Un jeu pour partager des moments de détente."],
+["Pochette pour documents","Loisirs et voyage",2500,"Pour protéger et organiser vos documents."],
+["Tapis de pique-nique","Loisirs et voyage",5000,"Un accessoire pour vos sorties en plein air."],
+["Masque de sommeil","Loisirs et voyage",1500,"Un accessoire de confort pour le repos."],
+["Organisateur de valise","Loisirs et voyage",3500,"Pour mieux organiser vos affaires en voyage."],
+["Porte-étiquette de bagage","Loisirs et voyage",1500,"Pour identifier plus facilement vos bagages."]
 ];
 
-const products = rawProducts.map((p,i)=>({
- id:i+1,name:p[0],category:p[1],price:p[2],description:p[3],image:p[4]
-}));
-
-let cart = JSON.parse(localStorage.getItem("prints_cart") || "[]");
-let activeCategory = "Toutes";
-let selectedProduct = null;
-
+const products=rawProducts.map((p,i)=>({id:i+1,name:p[0],category:p[1],price:p[2],description:p[3],image:photo(p[0])}));
+let cart=[];
+try{cart=JSON.parse(localStorage.getItem("prints_cart")||"[]")}catch(e){cart=[]}
+let activeCategory="Toutes",selectedProduct=null;
 function money(n){return new Intl.NumberFormat("fr-FR").format(n)+" FCFA"}
 
 function renderCategories(){
- const el=document.getElementById("categoryList");
- el.innerHTML=categories.map(c=>`
+ document.getElementById("categoryList").innerHTML=categories.map(c=>`
  <div class="cat ${activeCategory===c.name?"active":""}" onclick="filterCategory('${c.name}')">
- <img src="${c.image}" alt="${c.name}" loading="lazy">
- <strong>${c.name}</strong></div>`).join("");
+ <img src="${photo(c.keyword)}" alt="${c.name}" loading="lazy"><strong>${c.name}</strong></div>`).join("");
 }
-
 function renderProducts(){
- let list=products.filter(p=>
- (activeCategory==="Toutes"||p.category===activeCategory)&&
- (p.name.toLowerCase().includes(document.getElementById("search").value.toLowerCase())||
- p.category.toLowerCase().includes(document.getElementById("search").value.toLowerCase()))
- );
+ const q=document.getElementById("search").value.toLowerCase();
+ let list=products.filter(p=>(activeCategory==="Toutes"||p.category===activeCategory)&&(p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q)));
  const sort=document.getElementById("sort").value;
  if(sort==="low")list.sort((a,b)=>a.price-b.price);
  if(sort==="high")list.sort((a,b)=>b.price-a.price);
  if(sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name));
  document.getElementById("productList").innerHTML=list.length?list.map(p=>`
- <article class="product">
- <div class="product-img" onclick="showProduct(${p.id})">
- <span class="tag">SÉLECTION</span>
- <img src="${p.image}" alt="${p.name}" loading="lazy">
- </div>
- <div class="product-info">
- <div class="product-cat">${p.category}</div>
- <h3>${p.name}</h3>
+ <article class="product"><div class="product-img" onclick="showProduct(${p.id})">
+ <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.src='https://placehold.co/640x480/f0eee8/101b33?text=Photo+${encodeURIComponent(p.name)}'"></div>
+ <div class="product-info"><div class="product-cat">${p.category}</div><h3>${p.name}</h3>
  <div class="product-desc">${p.description}</div>
- <div class="product-bottom"><span class="price">${money(p.price)}</span>
- <button class="add" onclick="addToCart(${p.id})">+ Ajouter</button></div>
- </div></article>`).join(""):'<div class="empty">Aucun produit trouvé. Essayez une autre recherche.</div>';
+ <div class="product-bottom"><span class="price">${money(p.price)}</span><button class="add" onclick="addToCart(${p.id})">+ Ajouter</button></div></div></article>`).join(""):'<div class="empty">Aucun produit trouvé. Essayez une autre recherche.</div>';
 }
-
 function filterCategory(c){activeCategory=c;renderCategories();renderProducts();document.getElementById("boutique").scrollIntoView({behavior:"smooth"})}
-function addToCart(id){let item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});saveCart();openCart()}
+function addToCart(id){let x=cart.find(p=>p.id===id);if(x)x.qty++;else cart.push({id,qty:1});saveCart();openCart()}
 function saveCart(){localStorage.setItem("prints_cart",JSON.stringify(cart));updateCart()}
 function updateCart(){
  document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);
  document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>{
- const p=products.find(y=>y.id===x.id);
+ const p=products.find(y=>y.id===x.id);if(!p)return "";
  return `<div class="cart-item"><img src="${p.image}" alt="${p.name}"><div class="cart-item-info"><strong>${p.name}</strong><small>${money(p.price)}</small><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button>${x.qty}<button onclick="changeQty(${p.id},1)">+</button></div></div><button class="remove" onclick="removeItem(${p.id})">Retirer</button></div>`;
  }).join(""):'<p style="color:#788093;font-size:13px;padding:25px 0">Votre panier est vide pour le moment.</p>';
- document.getElementById("cartTotal").textContent=money(cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0));
+ document.getElementById("cartTotal").textContent=money(cart.reduce((s,x)=>{const p=products.find(y=>y.id===x.id);return s+(p?p.price*x.qty:0)},0));
 }
 function changeQty(id,n){let x=cart.find(p=>p.id===id);if(x)x.qty+=n;cart=cart.filter(p=>p.qty>0);saveCart()}
 function removeItem(id){cart=cart.filter(x=>x.id!==id);saveCart()}
@@ -378,7 +330,7 @@ function closeModal(){document.getElementById("productModal").classList.remove("
 function addFromModal(){if(selectedProduct)addToCart(selectedProduct.id);closeModal()}
 function checkout(){
  if(!cart.length){alert("Votre panier est vide.");return}
- const lines=cart.map(x=>{const p=products.find(y=>y.id===x.id);return `- ${p.name} x${x.qty} : ${money(p.price*x.qty)}`});
+ const lines=cart.map(x=>{const p=products.find(y=>y.id===x.id);return "- "+p.name+" x"+x.qty+" : "+money(p.price*x.qty)});
  const total=cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0);
  const message="Bonjour PrinT’s ! Je souhaite obtenir des informations pour cette demande :\n\n"+lines.join("\n")+"\n\nTotal indicatif : "+money(total)+"\n\nMerci de me confirmer les disponibilités, les prix définitifs et les modalités de livraison.";
  window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank");
