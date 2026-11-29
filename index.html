@@ -1026,3 +1026,213 @@ const productsData = products.map((p,i)=>({
  description:p[0]+" pratique pour le quotidien."
 }));
 </script>
+<script>
+let activeCategory="Toutes";
+let page=1;
+let cart={};
+
+const $=id=>document.getElementById(id);
+
+const money=n=>
+ new Intl.NumberFormat("fr-FR").format(n)+" FCFA";
+
+function filtered(){
+ let q=$("search").value.trim().toLowerCase();
+
+ let list=productsData.filter(p=>
+  (activeCategory==="Toutes"||p.category===activeCategory)&&
+  (!q||(p.name+" "+p.category).toLowerCase().includes(q))
+ );
+
+ const s=$("sort").value;
+
+ if(s==="asc")list.sort((a,b)=>a.price-b.price);
+ if(s==="desc")list.sort((a,b)=>b.price-a.price);
+ if(s==="name")list.sort((a,b)=>a.name.localeCompare(b.name,"fr"));
+
+ return list;
+}
+
+function renderChips(){
+ $("categoryChips").innerHTML=categoryNames.map(c=>
+ `<button class="chip ${c===activeCategory?"active":""}" data-cat="${c}">
+ ${c==="Toutes"?"Toutes les catégories":c}
+ </button>`
+ ).join("");
+
+ document.querySelectorAll("[data-cat]").forEach(b=>{
+  b.onclick=()=>{
+   activeCategory=b.dataset.cat;
+   page=1;
+   renderChips();
+   renderProducts();
+  };
+ });
+}
+
+function renderProducts(){
+ let list=filtered();
+
+ let size=$("pageSize").value==="all"
+  ?list.length:Number($("pageSize").value);
+
+ let pages=Math.max(1,Math.ceil(list.length/size));
+
+ page=Math.min(page,pages);
+
+ let start=(page-1)*size;
+ let shown=list.slice(start,start+size);
+
+ $("resultCount").textContent=
+ list.length+" produit(s) trouvé(s)";
+
+ $("productGrid").innerHTML=shown.length
+ ?shown.map(p=>`
+  <article class="product">
+   <div class="photo">
+    <span class="tag">Photo à ajouter</span>
+    <div class="placeholder">
+     <span class="camera">▧</span>
+     <small>PHOTO PRODUIT À VALIDER</small>
+    </div>
+   </div>
+
+   <div class="product-body">
+    <div class="category">${p.category}</div>
+    <h3>${p.name}</h3>
+    <p class="desc">${p.description}</p>
+
+    <div class="product-foot">
+     <div class="price">
+      ${money(p.price)}
+      <br><small>prix indicatif</small>
+     </div>
+     <button class="add" data-add="${p.id}">
+      Ajouter +
+     </button>
+    </div>
+   </div>
+  </article>
+ `).join("")
+ :`<div class="empty">Aucun produit trouvé.</div>`;
+
+ document.querySelectorAll("[data-add]").forEach(b=>{
+  b.onclick=()=>addToCart(Number(b.dataset.add));
+ });
+
+ $("pageInfo").textContent=`Page ${page} / ${pages}`;
+
+ $("prev").disabled=page<=1;
+ $("next").disabled=page>=pages;
+}
+
+function addToCart(id){
+ cart[id]=(cart[id]||0)+1;
+ renderCart();
+ openDrawer();
+}
+
+function renderCart(){
+ let entries=Object.entries(cart);
+
+ $("cartCount").textContent=
+ entries.reduce((s,[id,q])=>s+q,0);
+
+ $("cartItems").innerHTML=entries.length
+ ?entries.map(([id,q])=>{
+  let p=productsData.find(x=>x.id===Number(id));
+
+  return `
+   <div class="cart-row">
+    <div>
+     <b>${p.name}</b>
+     <div class="qty">
+      <button data-dec="${id}">−</button>
+      <span>${q}</span>
+      <button data-inc="${id}">+</button>
+     </div>
+    </div>
+    <b>${money(p.price*q)}</b>
+   </div>
+  `;
+ }).join("")
+ :`<p style="color:#8490a2;text-align:center;padding:35px 0">
+ Votre panier est vide.
+ </p>`;
+
+ let total=entries.reduce((s,[id,q])=>
+  s+productsData.find(x=>x.id===Number(id)).price*q,0
+ );
+
+ $("cartTotal").textContent=money(total);
+
+ document.querySelectorAll("[data-dec]").forEach(b=>{
+  b.onclick=()=>{
+   let id=b.dataset.dec;
+   cart[id]--;
+   if(cart[id]<=0)delete cart[id];
+   renderCart();
+  };
+ });
+
+ document.querySelectorAll("[data-inc]").forEach(b=>{
+  b.onclick=()=>{
+   let id=b.dataset.inc;
+   cart[id]++;
+   renderCart();
+  };
+ });
+}
+
+function openDrawer(){
+ $("drawer").classList.add("open");
+ $("overlay").classList.add("open");
+}
+
+function closeDrawer(){
+ $("drawer").classList.remove("open");
+ $("overlay").classList.remove("open");
+}
+
+$("openCart").onclick=openDrawer;
+$("closeCart").onclick=closeDrawer;
+$("overlay").onclick=closeDrawer;
+
+$("search").addEventListener("input",()=>{
+ page=1;
+ renderProducts();
+});
+
+$("sort").onchange=()=>{
+ page=1;
+ renderProducts();
+};
+
+$("pageSize").onchange=()=>{
+ page=1;
+ renderProducts();
+};
+
+$("prev").onclick=()=>{
+ page--;
+ renderProducts();
+ window.scrollTo({top:$("catalogue").offsetTop-90,behavior:"smooth"});
+};
+
+$("next").onclick=()=>{
+ page++;
+ renderProducts();
+ window.scrollTo({top:$("catalogue").offsetTop-90,behavior:"smooth"});
+};
+
+$("checkout").onclick=()=>{
+ alert("La commande sera activée après validation des fournisseurs, des prix et des modalités de livraison.");
+};
+
+renderChips();
+renderProducts();
+renderCart();
+
+</script>
+</body>
+</html>
