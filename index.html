@@ -508,74 +508,49 @@ footer p{color:#c4cbd6;font-size:12px;line-height:1.7}
 </aside>
 
 <script>
+
 const products = [
-  {
-    id:1,
-    name:"Support de téléphone",
-    category:"Téléphonie",
-    price:2000,
-    emoji:"📱",
-    description:"Un support pratique pour votre bureau."
-  },
-  {
-    id:2,
-    name:"Câble multifonction",
-    category:"Téléphonie",
-    price:2500,
-    emoji:"🔌",
-    description:"Un accessoire pratique au quotidien."
-  },
-  {
-    id:3,
-    name:"Trousse scolaire",
-    category:"Bureau et études",
-    price:600,
-    emoji:"✏️",
-    description:"Pour ranger stylos et petits accessoires."
-  },
-  {
-    id:4,
-    name:"Pot à crayons",
-    category:"Bureau et études",
-    price:1500,
-    emoji:"🖊️",
-    description:"Pour organiser votre espace de travail."
-  },
-  {
-    id:5,
-    name:"Corbeille à courrier",
-    category:"Bureau et études",
-    price:2000,
-    emoji:"📥",
-    description:"Pour classer vos documents."
-  },
-  {
-    id:6,
-    name:"Organisateur de rangement",
-    category:"Maison et rangement",
-    price:2500,
-    emoji:"🧺",
-    description:"Pour garder vos affaires bien rangées."
-  },
-  {
-    id:7,
-    name:"Boîte de rangement",
-    category:"Maison et rangement",
-    price:3000,
-    emoji:"📦",
-    description:"Une solution simple pour ranger."
-  },
-  {
-    id:8,
-    name:"Accessoire de bureau",
-    category:"Accessoires du quotidien",
-    price:1800,
-    emoji:"✨",
-    description:"Une petite touche pratique au quotidien."
-  }
+  // TÉLÉPHONIE
+  {id:1,name:"Support de téléphone",category:"Téléphonie",price:2000,emoji:"📱",description:"Support pratique pour téléphone."},
+  {id:2,name:"Coque de téléphone",category:"Téléphonie",price:2500,emoji:"📲",description:"Protection pour smartphone."},
+  {id:3,name:"Câble USB",category:"Téléphonie",price:1500,emoji:"🔌",description:"Câble de connexion."},
+  {id:4,name:"Écouteurs",category:"Téléphonie",price:3000,emoji:"🎧",description:"Écouteurs pour le quotidien."},
+  {id:5,name:"Support pliable",category:"Téléphonie",price:2500,emoji:"📱",description:"Support compact et pratique."},
+  {id:6,name:"Protection d'écran",category:"Téléphonie",price:1500,emoji:"🛡️",description:"Protection pour écran."},
+  {id:7,name:"Support de voiture",category:"Téléphonie",price:3500,emoji:"🚗",description:"Support pour smartphone en voiture."},
+  {id:8,name:"Organisateur de câbles",category:"Téléphonie",price:1000,emoji:"🔗",description:"Pour ranger les câbles."},
+
+  // BUREAU ET ÉTUDES
+  {id:9,name:"Trousse scolaire",category:"Bureau et études",price:600,emoji:"✏️",description:"Pour ranger stylos et crayons."},
+  {id:10,name:"Pot à crayons",category:"Bureau et études",price:1500,emoji:"🖊️",description:"Pour organiser le bureau."},
+  {id:11,name:"Corbeille à courrier",category:"Bureau et études",price:2000,emoji:"📥",description:"Pour classer les documents."},
+  {id:12,name:"Cahier",category:"Bureau et études",price:1000,emoji:"📓",description:"Cahier pour les études."},
+  {id:13,name:"Classeur",category:"Bureau et études",price:1500,emoji:"📁",description:"Pour ranger les documents."},
+  {id:14,name:"Organisateur de bureau",category:"Bureau et études",price:2500,emoji:"🗂️",description:"Pour garder un bureau ordonné."},
+  {id:15,name:"Agrafeuse",category:"Bureau et études",price:2000,emoji:"📎",description:"Accessoire de bureau."},
+  {id:16,name:"Lampe de bureau",category:"Bureau et études",price:5000,emoji:"💡",description:"Éclairage pour espace de travail."},
+
+  // MAISON ET RANGEMENT
+  {id:17,name:"Boîte de rangement",category:"Maison et rangement",price:3000,emoji:"📦",description:"Pour ranger les petits objets."},
+  {id:18,name:"Panier de rangement",category:"Maison et rangement",price:2500,emoji:"🧺",description:"Panier polyvalent."},
+  {id:19,name:"Organisateur de tiroir",category:"Maison et rangement",price:2000,emoji:"🗃️",description:"Pour organiser les tiroirs."},
+  {id:20,name:"Porte-savon",category:"Maison et rangement",price:1000,emoji:"🧼",description:"Accessoire de salle de bain."},
+  {id:21,name:"Crochets de rangement",category:"Maison et rangement",price:1000,emoji:"🪝",description:"Pour suspendre des objets."},
+  {id:22,name:"Étagère de rangement",category:"Maison et rangement",price:5000,emoji:"🪜",description:"Pour organiser les affaires."},
+  {id:23,name:"Pochette de rangement",category:"Maison et rangement",price:1500,emoji:"🛍️",description:"Petite pochette pratique."},
+  {id:24,name:"Organisateur de cuisine",category:"Maison et rangement",price:3500,emoji:"🍽️",description:"Pour ranger les accessoires de cuisine."},
+
+  // ACCESSOIRES DU QUOTIDIEN
+  {id:25,name:"Gourde",category:"Accessoires du quotidien",price:2500,emoji:"🥤",description:"Gourde réutilisable."},
+  {id:26,name:"Portefeuille",category:"Accessoires du quotidien",price:3500,emoji:"👛",description:"Pour ranger cartes et monnaie."},
+  {id:27,name:"Petit sac",category:"Accessoires du quotidien",price:5000,emoji:"👜",description:"Sac pratique au quotidien."},
+  {id:28,name:"Porte-clés",category:"Accessoires du quotidien",price:1000,emoji:"🔑",description:"Accessoire pour vos clés."},
+  {id:29,name:"Miroir de poche",category:"Accessoires du quotidien",price:1500,emoji:"🪞",description:"Petit miroir facile à transporter."},
+  {id:30,name:"Trousse de voyage",category:"Accessoires du quotidien",price:3000,emoji:"🧳",description:"Pour organiser les affaires de voyage."},
+  {id:31,name:"Parapluie",category:"Accessoires du quotidien",price:4000,emoji:"☂️",description:"Accessoire pour les jours de pluie."},
+  {id:32,name:"Pochette de voyage",category:"Accessoires du quotidien",price:2500,emoji:"✈️",description:"Pour ranger les petits accessoires."}
 ];
 
-let cart = [];
 let activeCategory = "";
 
 function formatPrice(price){
