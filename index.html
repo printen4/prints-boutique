@@ -161,6 +161,16 @@ main{max-width:1320px;margin:62px auto;padding:0 28px}
 .photo{background:#f0ece5}.tag{border-radius:1px;background:#faf8f4;color:#5c5141;font-size:8px}
 .gallery-open{border-radius:1px;background:#292720}.product-body{padding:17px}
 .category{color:#9b805d;font-size:9px;letter-spacing:1.2px}
+ .fulfillment-badge{
+ display:inline-block;
+ margin-top:8px;
+ padding:6px 10px;
+ border-radius:20px;
+ background:#f5efe5;
+ color:#9b805d;
+ font-size:11px;
+ font-weight:700;
+}
 .product h3{font:400 16px Georgia,serif;color:#302d26}.desc{font-size:11px;color:#888175}
 .price{color:#292720;font-size:14px}.add{background:#eee8dc;color:#594b36;border-radius:1px;padding:10px 12px}
 .note{background:#f3eee5;border:1px solid #e5dac8;color:#6c5d47;border-radius:2px}
@@ -872,6 +882,7 @@ function renderProducts(){
 
    <div class="product-body">
     <div class="category">${p.category}</div>
+    <div class="fulfillment-badge">Livraison : ${p.fulfillment}</div>
     <h3>${p.name}</h3>
     <p class="desc">${p.description}</p>
     <div class="product-foot">
