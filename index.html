@@ -122,7 +122,55 @@ main{padding:0 15px;margin:28px auto}.controls{grid-template-columns:1fr 1fr}
 .photo{height:145px}.product-body{padding:11px}.product h3{font-size:12px}
 .price{font-size:13px}.add{padding:8px}.hero-panel{padding:19px}
 }
-</style>
+/* STYLE PREMIUM MINIMALISTE */
+:root{--navy:#292720;--navy2:#454238;--gold:#b69a70;--cream:#f2eee6;--ink:#292720;--muted:#827d72;--line:#e4ded3;--white:#fff}
+body{background:#faf8f4;color:#292720}
+.topbar{background:#292720;color:#e8e1d5;font-size:10px;letter-spacing:2px;padding:11px}
+header{background:rgba(250,248,244,.97);border-bottom:1px solid #e9e3d9}
+.brand{font-family:Georgia,serif;font-size:30px;font-weight:500;letter-spacing:-1.5px;color:#292720}.brand span{color:#a68b63}
+.navlinks{font-size:12px;letter-spacing:.4px;color:#6e695f}
+.cartbtn,.primary{background:#292720;border-radius:2px;padding:12px 17px;font-size:11px}
+.hero{background:#eee8dc;color:#292720;overflow:hidden}
+.hero-inner{max-width:1320px;min-height:520px;padding:74px 28px;grid-template-columns:1fr 1fr;gap:65px}
+.eyebrow{color:#8e7553;font-size:10px;letter-spacing:2.4px}
+h1{font-family:Georgia,serif;font-size:clamp(48px,6.2vw,78px);font-weight:400;line-height:.99;letter-spacing:-2.8px;margin:22px 0}
+h1 em{color:#9b805d;font-weight:400}.hero p{color:#716b60;max-width:470px;line-height:1.9;font-size:14px}
+.hero-actions{margin-top:30px;gap:12px}.goldbtn{background:#292720;color:white;border-radius:2px;padding:15px 20px;font-size:11px}
+.outlinebtn{color:#292720;border:1px solid #bdb3a3;border-radius:2px;padding:14px 19px;font-size:11px}
+.hero-caption{margin-top:45px;color:#9b9387;font-size:9px;letter-spacing:2px}
+.hero-art{position:relative;min-height:360px;display:flex;align-items:center;justify-content:center}
+.art-card{position:absolute;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 22px 50px #2d271d20}
+.art-back{width:66%;height:310px;right:7%;top:0;background:#d8cbbb;padding:26px;color:#554b3d;transform:rotate(5deg)}
+.art-back span,.art-front span{font-size:9px;letter-spacing:2px}
+.art-back strong{font:400 43px/1.02 Georgia,serif}.art-back small{font-size:8px;letter-spacing:1.5px}
+.art-front{width:62%;height:285px;left:3%;bottom:0;background:#a9a18f;padding:25px;color:#fffdf8;transform:rotate(-5deg)}
+.art-front strong{font:400 40px/1.02 Georgia,serif}.art-front i{font:12px Georgia,serif}
+.art-stamp{position:absolute;right:1%;bottom:5%;width:76px;height:76px;border:1px solid #a68b63;border-radius:50%;display:grid;place-items:center;font:25px Georgia,serif;color:#7e694c;background:#eee8dc}
+.art-stamp span{color:#a68b63}
+.trust{max-width:1320px;padding:22px 28px;gap:12px}
+.trust div{background:transparent;border:0;border-top:1px solid #ded7cb;border-radius:0;padding:17px 8px;color:#817b70;font-size:11px}
+.trust b{color:#37342d;font-size:11px;margin-bottom:7px}
+main{max-width:1320px;margin:62px auto;padding:0 28px}
+.section-head h2{font:400 34px Georgia,serif;color:#292720}
+.section-head p{color:#8a8378;font-size:12px}
+.controls input,.controls select{background:#fffdfa;border:1px solid #e5ded3;border-radius:2px;padding:14px;font-size:12px}
+.chip{border:1px solid #e1d9cd;background:transparent;border-radius:2px;padding:10px 14px;font-size:10px;color:#625c52}
+.chip.active{background:#292720;color:white;border-color:#292720}
+.product{background:#fffdfa;border:1px solid #ebe5dc;border-radius:2px}
+.product:hover{transform:translateY(-3px);box-shadow:0 15px 35px #30291e14;border-color:#cfc2ad}
+.photo{background:#f0ece5}.tag{border-radius:1px;background:#faf8f4;color:#5c5141;font-size:8px}
+.gallery-open{border-radius:1px;background:#292720}.product-body{padding:17px}
+.category{color:#9b805d;font-size:9px;letter-spacing:1.2px}
+.product h3{font:400 16px Georgia,serif;color:#302d26}.desc{font-size:11px;color:#888175}
+.price{color:#292720;font-size:14px}.add{background:#eee8dc;color:#594b36;border-radius:1px;padding:10px 12px}
+.note{background:#f3eee5;border:1px solid #e5dac8;color:#6c5d47;border-radius:2px}
+footer{background:#292720;margin-top:75px}footer .brand{color:#f7f3eb}footer .brand span{color:#c6a980}
+.drawer{background:#faf8f4}.drawer-head{border-color:#e5ded3}.close{border-radius:2px;background:#eee8dc}
+.checkout{background:#292720;border-radius:2px}.gallery-box{border-radius:2px}
+.gallery-head h3{font:400 20px Georgia,serif}.gallery-controls button{border-radius:2px;background:#292720}
+.gallery-thumbs button{border-radius:2px}
+@media(max-width:900px){.hero-inner{grid-template-columns:1fr 1fr;gap:25px;padding:56px 22px}.hero-art{min-height:320px}.art-back{height:270px}.art-front{height:245px}}
+@media(max-width:620px){.topbar{font-size:8px;letter-spacing:1.5px}.nav{padding:14px 16px;gap:10px}.brand{font-size:26px}.navlinks{gap:12px;font-size:10px}.cartbtn{padding:10px 11px;font-size:10px}.hero-inner{display:flex;flex-direction:column;align-items:stretch;padding:48px 20px 36px;gap:30px}h1{font-size:53px;letter-spacing:-2px}.hero p{font-size:13px}.hero-caption{margin-top:28px}.hero-art{min-height:290px;width:100%;max-width:430px;margin:auto}.art-back{height:245px;width:67%;right:7%}.art-front{height:225px;width:62%;left:3%}.art-back strong,.art-front strong{font-size:34px}.art-stamp{width:62px;height:62px;font-size:20px}.trust{padding:16px 20px;grid-template-columns:1fr;gap:3px}.trust div{padding:12px 5px}main{margin:42px auto;padding:0 16px}.section-head h2{font-size:29px}.controls{grid-template-columns:1fr 1fr}.controls input{grid-column:1/-1}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo{height:155px}.product-body{padding:11px}.product h3{font-size:14px}.price{font-size:12px}.add{padding:9px 8px;font-size:10px}}</style>
 </head>
 <body>
 
@@ -141,28 +189,28 @@ main{padding:0 15px;margin:28px auto}.controls{grid-template-columns:1fr 1fr}
 
 <section class="hero">
 <div class="hero-inner">
-<div>
-<div class="eyebrow">La sélection du quotidien</div>
-<h1>Les petits essentiels,<br>bien choisis.</h1>
-<p>Découvrez une sélection d’articles pratiques pour le bureau, la maison, la cuisine, la téléphonie et vos déplacements.</p>
+<div class="hero-copy">
+<div class="eyebrow">OBJETS DU QUOTIDIEN · SÉLECTION PRATIQUE</div>
+<h1>Le beau dans<br>les choses <em>simples.</em></h1>
+<p>Des essentiels soigneusement sélectionnés pour accompagner vos journées, à la maison, au bureau et partout ailleurs.</p>
 <div class="hero-actions">
-<a class="goldbtn" href="#catalogue">Explorer le catalogue</a>
-<a class="outlinebtn" href="#apropos">Découvrir PrinT’s</a>
+<a class="goldbtn" href="#catalogue">Découvrir la sélection <span aria-hidden="true">↗</span></a>
+<a class="outlinebtn" href="#apropos">Notre univers</a>
 </div>
+<div class="hero-caption">PRIN’T’S — UNE BOUTIQUE EN PRÉPARATION</div>
 </div>
-<div class="hero-panel">
-<strong>300</strong>
-<span>références présentées · 6 univers à découvrir</span>
-<hr style="border:0;border-top:1px solid #ffffff25;margin:20px 0">
-<span>Catalogue indicatif : modèles, prix et disponibilités à confirmer.</span>
+<div class="hero-art" aria-label="Présentation de l’univers PrinT’s">
+<div class="art-card art-back"><span>LES ESSENTIELS</span><strong>Moins,<br>mais mieux.</strong><small>UNE SÉLECTION POUR TOUS LES JOURS</small></div>
+<div class="art-card art-front"><span>PRIN’T’S / ÉDITION 01</span><strong>L’art du<br>quotidien.</strong><i>Objets utiles · Choix simples</i></div>
+<div class="art-stamp">P<span>’</span>S</div>
 </div>
 </div>
 </section>
 
 <div class="trust">
-<div><b>✦ Une sélection variée</b>Des idées utiles pour le quotidien</div>
-<div><b>⌕ Recherche simple</b>Retrouvez rapidement un article</div>
-<div><b>♡ Catalogue évolutif</b>Les références seront vérifiées avant vente</div>
+<div><b>01 — Des idées utiles</b>Une sélection pour la maison et le quotidien</div>
+<div><b>02 — Un catalogue simple</b>Parcourez et recherchez facilement</div>
+<div><b>03 — Des références à confirmer</b>Prix et disponibilités vérifiés avant toute vente</div>
 </div>
 
 <main id="catalogue">
