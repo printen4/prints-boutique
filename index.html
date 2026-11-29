@@ -760,12 +760,16 @@ const categoryNames=[
 "cuisine","loisirs et voyage"
 ];
 
-const productsData=products.map((p,i)=>({
- id:i+1,
- name:p[0],
- price:p[1],
-  category:p[2],
- description:p[0]+" pratique pour le quotidien."
+const productsData = products.map((p, i) => ({
+  id: i + 1,
+  name: p[0],
+  price: p[1],
+  category: p[2],
+  description: p[0] + " pratique pour le quotidien.",
+  purchasePrice: null,
+  profit: null,
+  fulfillment: "À définir",
+  supplier: "À identifier"
 }));
 
 /*
@@ -777,6 +781,9 @@ const productsData=products.map((p,i)=>({
   Les produits sans photos restent clairement signalés.
 */
 const imageLibrary={};
+
+// Les photos authentiques seront ajoutées ici
+// après vérification des produits et des fournisseurs.
 
 let activeCategory="Toutes";
 let page=1;
