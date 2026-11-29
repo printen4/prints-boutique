@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -119,9 +118,7 @@ nav a:hover{color:var(--gold)}
   font-size:105px;
   background:#ffffff0c;
 }
-.section{
-  padding:55px 7%;
-}
+.section{padding:55px 7%}
 .section-heading{
   display:flex;
   align-items:end;
@@ -163,11 +160,7 @@ nav a:hover{color:var(--gold)}
   margin:12px 0 0;
   color:var(--navy);
 }
-.toolbar{
-  display:flex;
-  gap:12px;
-  margin-bottom:22px;
-}
+.toolbar{display:flex;gap:12px;margin-bottom:22px}
 .search{
   flex:1;
   min-width:0;
@@ -262,7 +255,11 @@ nav a:hover{color:var(--gold)}
 }
 .benefit .emoji{font-size:30px}
 .benefit h3{color:var(--navy);font-size:15px}
-.benefit p{font-size:13px;color:var(--muted);line-height:1.6}
+.benefit p{
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.6;
+}
 footer{
   background:var(--navy);
   color:white;
@@ -270,7 +267,11 @@ footer{
   text-align:center;
 }
 footer .logo{margin-bottom:10px}
-footer p{color:#c4cbd6;font-size:12px;line-height:1.7}
+footer p{
+  color:#c4cbd6;
+  font-size:12px;
+  line-height:1.7;
+}
 .footer-note{color:var(--gold);font-size:11px}
 .cart-panel{
   position:fixed;
@@ -435,7 +436,7 @@ footer p{color:#c4cbd6;font-size:12px;line-height:1.7}
   <div class="section-heading">
     <div>
       <h2>Notre sélection</h2>
-      <p>Quelques idées à découvrir dans notre boutique.</p>
+      <p>Découvrez les produits proposés par PrinT’s.</p>
     </div>
   </div>
 
@@ -509,6 +510,11 @@ footer p{color:#c4cbd6;font-size:12px;line-height:1.7}
 
 <script>
 
+// DÉCLARATION DES VARIABLES
+let cart = [];
+let activeCategory = "";
+
+// CATALOGUE DES 32 PRODUITS
 const products = [
   // TÉLÉPHONIE
   {id:1,name:"Support de téléphone",category:"Téléphonie",price:2000,emoji:"📱",description:"Support pratique pour téléphone."},
@@ -551,14 +557,14 @@ const products = [
   {id:32,name:"Pochette de voyage",category:"Accessoires du quotidien",price:2500,emoji:"✈️",description:"Pour ranger les petits accessoires."}
 ];
 
-let activeCategory = "";
-
+// FORMATER LES PRIX
 function formatPrice(price){
   return price.toLocaleString("fr-FR")+" F CFA";
 }
 
+// AFFICHER LES PRODUITS
 function renderProducts(){
-  const search = document.getElementById("search").value.toLowerCase();
+  const search = document.getElementById("search").value.toLowerCase().trim();
   const container = document.getElementById("products");
 
   const filtered = products.filter(product => {
@@ -600,14 +606,19 @@ function renderProducts(){
   });
 }
 
+// FILTRER PAR CATÉGORIE
 function filterCategory(category){
   activeCategory = activeCategory === category ? "" : category;
   document.getElementById("produits").scrollIntoView({behavior:"smooth"});
   renderProducts();
 }
 
+// AJOUTER AU PANIER
 function addToCart(id){
   const product = products.find(p => p.id === id);
+
+  if(!product) return;
+
   const existing = cart.find(item => item.id === id);
 
   if(existing){
@@ -620,11 +631,13 @@ function addToCart(id){
   openCart();
 }
 
+// RETIRER DU PANIER
 function removeFromCart(id){
   cart = cart.filter(item => item.id !== id);
   updateCart();
 }
 
+// METTRE À JOUR LE PANIER
 function updateCart(){
   const items = document.getElementById("cart-items");
   const count = cart.reduce((sum,item)=>sum+item.quantity,0);
@@ -649,22 +662,27 @@ function updateCart(){
   `).join("");
 }
 
+// OUVRIR LE PANIER
 function openCart(){
   document.getElementById("cart").classList.add("open");
   document.getElementById("overlay").classList.add("show");
 }
 
+// FERMER LE PANIER
 function closeCart(){
   document.getElementById("cart").classList.remove("open");
   document.getElementById("overlay").classList.remove("show");
 }
 
+// MESSAGE DE COMMANDE
 function checkoutInfo(){
   alert("La boutique est encore en préparation. Les commandes et les paiements ne sont pas encore ouverts.");
 }
 
+// INITIALISATION
 renderProducts();
 updateCart();
+
 </script>
 
 </body>
