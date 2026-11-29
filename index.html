@@ -8,1231 +8,218 @@
 <title>PrinT’s | Boutique en ligne</title>
 
 <style>
-:root {
- --navy:#101b33;
- --navy2:#1b2b49;
- --gold:#d6b15e;
- --cream:#f7f5ef;
- --ink:#1d2636;
- --muted:#718096;
- --line:#e7e9ef;
- --white:#fff;
- --shadow:0 14px 40px rgba(16,27,51,.09);
+:root{
+--navy:#101b33;--navy2:#1b2b49;--gold:#d6b15e;
+--cream:#f7f5ef;--ink:#1d2636;--muted:#718096;
+--line:#e7e9ef;--white:#fff;
+--shadow:0 14px 40px rgba(16,27,51,.09)
 }
-
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
- margin:0;
- background:#f7f8fb;
- color:var(--ink);
- font-family:Arial,Helvetica,sans-serif;
-}
+body{margin:0;background:#f7f8fb;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
 a{text-decoration:none;color:inherit}
 button,input,select{font:inherit}
 button{cursor:pointer}
-
-.topbar{
- background:var(--navy);
- color:#e9edf5;
- text-align:center;
- padding:9px;
- font-size:12px;
- letter-spacing:.5px;
-}
-
-header{
- position:sticky;
- top:0;
- z-index:20;
- background:rgba(255,255,255,.97);
- border-bottom:1px solid var(--line);
-}
-
-.nav{
- max-width:1200px;
- margin:auto;
- padding:15px 22px;
- display:flex;
- align-items:center;
- gap:20px;
-}
-
-.brand{
- font-size:27px;
- font-weight:900;
- color:var(--navy);
- letter-spacing:-1px;
-}
-
+.topbar{background:var(--navy);color:#e9edf5;text-align:center;padding:9px;font-size:12px;letter-spacing:.5px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.nav{max-width:1200px;margin:auto;padding:15px 22px;display:flex;align-items:center;gap:20px}
+.brand{font-size:27px;font-weight:900;color:var(--navy);letter-spacing:-1px}
 .brand span{color:var(--gold)}
-
-.navlinks{
- display:flex;
- gap:22px;
- margin-left:auto;
- font-size:13px;
- font-weight:bold;
- color:#526078;
-}
-
-.cartbtn,.primary{
- border:0;
- border-radius:12px;
- background:var(--navy);
- color:white;
- padding:12px 16px;
- font-weight:bold;
-}
-
+.navlinks{display:flex;gap:22px;margin-left:auto;font-size:13px;font-weight:bold;color:#526078}
+.cartbtn,.primary{border:0;border-radius:12px;background:var(--navy);color:white;padding:12px 16px;font-weight:bold}
 .cartbtn b{color:var(--gold)}
-
-.hero{
- background:
- radial-gradient(circle at 85% 25%,#34496d 0,transparent 32%),
- linear-gradient(120deg,#101b33,#1b2b49);
- color:white;
-}
-
-.hero-inner{
- max-width:1200px;
- margin:auto;
- padding:62px 22px;
- display:grid;
- grid-template-columns:1.15fr .85fr;
- gap:36px;
- align-items:center;
-}
-
-.eyebrow{
- color:var(--gold);
- font-size:11px;
- font-weight:900;
- letter-spacing:2px;
- text-transform:uppercase;
-}
-
-h1{
- font-size:clamp(34px,5vw,58px);
- line-height:1.05;
- margin:15px 0;
- letter-spacing:-2px;
-}
-
-.hero p{
- color:#d5dbea;
- max-width:570px;
- line-height:1.8;
- font-size:15px;
-}
-
-.hero-panel{
- background:rgba(255,255,255,.08);
- border:1px solid rgba(255,255,255,.16);
- border-radius:24px;
- padding:25px;
-}
-
-.hero-panel strong{
- display:block;
- font-size:45px;
- color:var(--gold);
-}
-
-.hero-panel span{
- font-size:13px;
- color:#e2e7f0;
-}
-
-.hero-actions{
- display:flex;
- gap:12px;
- flex-wrap:wrap;
- margin-top:24px;
-}
-
-.goldbtn{
- background:var(--gold);
- color:var(--navy);
- border:0;
- border-radius:12px;
- padding:13px 18px;
- font-weight:900;
-}
-
-.outlinebtn{
- background:transparent;
- color:white;
- border:1px solid #8794aa;
- border-radius:12px;
- padding:13px 18px;
- font-weight:800;
-}
-
-.trust{
- max-width:1200px;
- margin:auto;
- padding:18px 22px;
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:12px;
-}
-
-.trust div{
- background:white;
- border:1px solid var(--line);
- padding:15px;
- border-radius:14px;
- font-size:12px;
- color:#5c6678;
-}
-
-.trust b{
- display:block;
- color:var(--navy);
- font-size:13px;
- margin-bottom:4px;
-}
-
-main{
- max-width:1200px;
- margin:38px auto;
- padding:0 22px;
-}
-
-.section-head{
- display:flex;
- align-items:end;
- justify-content:space-between;
- margin-bottom:20px;
-}
-
-.section-head h2{
- margin:0;
- color:var(--navy);
- font-size:26px;
-}
-
-.section-head p{
- margin:7px 0 0;
- color:var(--muted);
- font-size:13px;
-}
-
-.controls{
- display:grid;
- grid-template-columns:1.5fr 1fr 1fr;
- gap:10px;
- margin:22px 0;
-}
-
-.controls input,
-.controls select{
- width:100%;
- background:white;
- border:1px solid var(--line);
- border-radius:12px;
- padding:13px;
- color:var(--ink);
- outline:none;
-}
-
-.controls input:focus,
-.controls select:focus{
- border-color:var(--gold);
-}
-
-.categories{
- display:flex;
- gap:8px;
- overflow-x:auto;
- padding:3px 0 14px;
-}
-
-.chip{
- border:1px solid var(--line);
- background:white;
- border-radius:999px;
- padding:10px 14px;
- font-size:12px;
- font-weight:800;
- color:#526078;
- white-space:nowrap;
-}
-
-.chip.active{
- background:var(--navy);
- color:white;
- border-color:var(--navy);
-}
-
-.grid{
- display:grid;
- grid-template-columns:repeat(4,minmax(0,1fr));
- gap:16px;
-}
-
-.product{
- background:white;
- border:1px solid var(--line);
- border-radius:17px;
- overflow:hidden;
- transition:.2s;
- display:flex;
- flex-direction:column;
-}
-
-.product:hover{
- transform:translateY(-3px);
- box-shadow:var(--shadow);
-}
-
-.photo{
- height:165px;
- background:linear-gradient(135deg,#f0f2f6,#e6eaf0);
- display:flex;
- align-items:center;
- justify-content:center;
- position:relative;
-}
-
-.placeholder{
- display:flex;
- flex-direction:column;
- align-items:center;
- gap:8px;
- color:#8994a7;
- text-align:center;
-}
-
+.hero{background:radial-gradient(circle at 85% 25%,#34496d 0,transparent 32%),linear-gradient(120deg,#101b33,#1b2b49);color:white}
+.hero-inner{max-width:1200px;margin:auto;padding:62px 22px;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+.eyebrow{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.05;margin:15px 0;letter-spacing:-2px}
+.hero p{color:#d5dbea;max-width:570px;line-height:1.8;font-size:15px}
+.hero-panel{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:25px}
+.hero-panel strong{display:block;font-size:45px;color:var(--gold)}
+.hero-panel span{font-size:13px;color:#e2e7f0}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.goldbtn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:13px 18px;font-weight:900}
+.outlinebtn{background:transparent;color:white;border:1px solid #8794aa;border-radius:12px;padding:13px 18px;font-weight:800}
+.trust{max-width:1200px;margin:auto;padding:18px 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.trust div{background:white;border:1px solid var(--line);padding:15px;border-radius:14px;font-size:12px;color:#5c6678}
+.trust b{display:block;color:var(--navy);font-size:13px;margin-bottom:4px}
+main{max-width:1200px;margin:38px auto;padding:0 22px}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:20px}
+.section-head h2{margin:0;color:var(--navy);font-size:26px}
+.section-head p{margin:7px 0 0;color:var(--muted);font-size:13px}
+.controls{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;margin:22px 0}
+.controls input,.controls select{width:100%;background:white;border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--ink);outline:none}
+.controls input:focus,.controls select:focus{border-color:var(--gold)}
+.categories{display:flex;gap:8px;overflow-x:auto;padding:3px 0 14px}
+.chip{border:1px solid var(--line);background:white;border-radius:999px;padding:10px 14px;font-size:12px;font-weight:800;color:#526078;white-space:nowrap}
+.chip.active{background:var(--navy);color:white;border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.product{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;transition:.2s;display:flex;flex-direction:column}
+.product:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.photo{height:190px;background:linear-gradient(135deg,#f0f2f6,#e6eaf0);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:contain;background:white;cursor:zoom-in}
+.placeholder{display:flex;flex-direction:column;align-items:center;gap:8px;color:#8994a7;text-align:center;padding:12px}
 .placeholder .camera{font-size:30px}
-
-.placeholder small{
- font-size:10px;
- font-weight:bold;
-}
-
-.tag{
- position:absolute;
- top:10px;
- left:10px;
- background:white;
- border-radius:30px;
- padding:6px 9px;
- font-size:9px;
- font-weight:900;
- color:var(--navy);
-}
-
-.product-body{
- padding:14px;
- display:flex;
- flex-direction:column;
- flex:1;
-}
-
-.category{
- font-size:10px;
- text-transform:uppercase;
- letter-spacing:1px;
- color:#9a7a35;
- font-weight:900;
-}
-
-.product h3{
- font-size:14px;
- line-height:1.4;
- margin:8px 0;
- color:var(--navy);
-}
-
-.desc{
- font-size:11px;
- color:#7b8596;
- line-height:1.5;
- margin:0 0 13px;
-}
-
-.product-foot{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:8px;
- margin-top:auto;
-}
-
-.price{
- font-weight:900;
- color:var(--navy);
- font-size:15px;
-}
-
-.price small{
- font-size:9px;
- color:#8a94a4;
-}
-
-.add{
- border:0;
- background:#f2ead8;
- color:#71551d;
- border-radius:10px;
- padding:9px 11px;
- font-size:11px;
- font-weight:900;
-}
-
-.note{
- background:#fff8e9;
- border:1px solid #f0dfb7;
- color:#755a22;
- border-radius:14px;
- padding:14px 16px;
- font-size:12px;
- line-height:1.6;
- margin:24px 0;
-}
-
-.empty{
- padding:35px;
- text-align:center;
- color:var(--muted);
- background:white;
- border:1px dashed var(--line);
- border-radius:16px;
- grid-column:1/-1;
-}
-
-.pagination{
- display:flex;
- justify-content:center;
- align-items:center;
- gap:12px;
- padding:24px;
-}
-
-.pagination button{
- border:1px solid var(--line);
- background:white;
- padding:10px 14px;
- border-radius:10px;
- font-weight:800;
-}
-
-footer{
- background:var(--navy);
- color:#d7deeb;
- margin-top:55px;
-}
-
-.footer-inner{
- max-width:1200px;
- margin:auto;
- padding:38px 22px;
- display:flex;
- justify-content:space-between;
- gap:30px;
- flex-wrap:wrap;
-}
-
+.placeholder small{font-size:10px;font-weight:bold}
+.tag{position:absolute;top:10px;left:10px;background:white;border-radius:30px;padding:6px 9px;font-size:9px;font-weight:900;color:var(--navy);z-index:1}
+.gallery-open{position:absolute;bottom:9px;right:9px;border:0;border-radius:9px;padding:8px 10px;background:var(--navy);color:white;font-size:11px;font-weight:bold}
+.product-body{padding:14px;display:flex;flex-direction:column;flex:1}
+.category{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#9a7a35;font-weight:900}
+.product h3{font-size:14px;line-height:1.4;margin:8px 0;color:var(--navy)}
+.desc{font-size:11px;color:#7b8596;line-height:1.5;margin:0 0 13px}
+.product-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.price{font-weight:900;color:var(--navy);font-size:15px}
+.price small{font-size:9px;color:#8a94a4}
+.add{border:0;background:#f2ead8;color:#71551d;border-radius:10px;padding:9px 11px;font-size:11px;font-weight:900}
+.note{background:#fff8e9;border:1px solid #f0dfb7;color:#755a22;border-radius:14px;padding:14px 16px;font-size:12px;line-height:1.6;margin:24px 0}
+.empty{padding:35px;text-align:center;color:var(--muted);background:white;border:1px dashed var(--line);border-radius:16px;grid-column:1/-1}
+.pagination{display:flex;justify-content:center;align-items:center;gap:12px;padding:24px}
+.pagination button{border:1px solid var(--line);background:white;padding:10px 14px;border-radius:10px;font-weight:800}
+.pagination button:disabled{opacity:.4;cursor:not-allowed}
+footer{background:var(--navy);color:#d7deeb;margin-top:55px}
+.footer-inner{max-width:1200px;margin:auto;padding:38px 22px;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
 footer .brand{color:white}
-
-footer p{
- font-size:12px;
- line-height:1.7;
- color:#aeb9cb;
- max-width:480px;
-}
-
-.overlay{
- position:fixed;
- inset:0;
- background:rgba(8,15,29,.55);
- z-index:40;
- display:none;
-}
-
-.drawer{
- position:fixed;
- right:0;
- top:0;
- height:100%;
- width:min(430px,100%);
- background:white;
- z-index:41;
- padding:22px;
- transform:translateX(105%);
- transition:.25s;
- display:flex;
- flex-direction:column;
-}
-
+footer p{font-size:12px;line-height:1.7;color:#aeb9cb;max-width:480px}
+.overlay{position:fixed;inset:0;background:rgba(8,15,29,.55);z-index:40;display:none}
+.drawer{position:fixed;right:0;top:0;height:100%;width:min(430px,100%);background:white;z-index:41;padding:22px;transform:translateX(105%);transition:.25s;display:flex;flex-direction:column}
 .drawer.open{transform:translateX(0)}
 .overlay.open{display:block}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}
+.close{border:0;background:#f0f2f6;border-radius:9px;padding:8px 11px}
+.cart-items{overflow:auto;flex:1;padding:12px 0}
+.cart-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
+.qty{display:flex;align-items:center;gap:8px;margin-top:6px}
+.qty button{border:1px solid var(--line);background:white;border-radius:7px;width:25px;height:25px}
+.cart-total{border-top:1px solid var(--line);padding-top:16px;font-weight:900;display:flex;justify-content:space-between}
+.checkout{width:100%;margin-top:14px;padding:14px;border:0;border-radius:12px;background:var(--navy);color:white;font-weight:900}
 
-.drawer-head{
- display:flex;
- justify-content:space-between;
- align-items:center;
- border-bottom:1px solid var(--line);
- padding-bottom:15px;
-}
-
-.close{
- border:0;
- background:#f0f2f6;
- border-radius:9px;
- padding:8px 11px;
-}
-
-.cart-items{
- overflow:auto;
- flex:1;
- padding:12px 0;
-}
-
-.cart-row{
- display:flex;
- justify-content:space-between;
- gap:12px;
- padding:12px 0;
- border-bottom:1px solid var(--line);
- font-size:13px;
-}
-
-.qty{
- display:flex;
- align-items:center;
- gap:8px;
- margin-top:6px;
-}
-
-.qty button{
- border:1px solid var(--line);
- background:white;
- border-radius:7px;
- width:25px;
- height:25px;
-}
-
-.cart-total{
- border-top:1px solid var(--line);
- padding-top:16px;
- font-weight:900;
- display:flex;
- justify-content:space-between;
-}
-
-.checkout{
- width:100%;
- margin-top:14px;
- padding:14px;
- border:0;
- border-radius:12px;
- background:var(--navy);
- color:white;
- font-weight:900;
-}
-
-@media(max-width:900px){
- .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- .hero-inner{grid-template-columns:1fr}
- .navlinks{display:none}
-}
-
+/* Galerie photos */
+.gallery-modal{position:fixed;inset:0;z-index:60;background:rgba(5,10,20,.92);display:none;align-items:center;justify-content:center;padding:18px}
+.gallery-modal.open{display:flex}
+.gallery-box{width:min(850px,100%);background:white;border-radius:18px;padding:16px;max-height:95vh;overflow:auto}
+.gallery-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.gallery-head h3{margin:0;color:var(--navy);font-size:17px}
+.gallery-main{height:min(55vh,480px);background:#f1f3f6;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.gallery-main img{max-width:100%;max-height:100%;object-fit:contain}
+.gallery-empty{color:#718096;text-align:center;padding:25px;line-height:1.6;font-size:13px}
+.gallery-controls{display:flex;justify-content:center;align-items:center;gap:14px;margin:13px 0}
+.gallery-controls button{border:0;border-radius:9px;background:var(--navy);color:white;padding:10px 15px}
+.gallery-thumbs{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.gallery-thumbs button{width:65px;height:65px;padding:3px;border:2px solid transparent;border-radius:9px;background:#f1f3f6;overflow:hidden}
+.gallery-thumbs button.active{border-color:var(--gold)}
+.gallery-thumbs img{width:100%;height:100%;object-fit:cover}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-inner{grid-template-columns:1fr}.navlinks{display:none}}
 @media(max-width:620px){
- .nav{padding:12px 15px}
- .brand{font-size:23px}
- .hero-inner{padding:44px 18px}
- .trust{padding:12px 15px;grid-template-columns:1fr}
- .trust div:nth-child(n+2){display:none}
- main{padding:0 15px;margin:28px auto}
- .controls{grid-template-columns:1fr 1fr}
- .controls input{grid-column:1/-1}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .photo{height:125px}
- .product-body{padding:11px}
- .product h3{font-size:12px}
- .price{font-size:13px}
- .add{padding:8px}
- .hero-panel{padding:19px}
+.nav{padding:12px 15px}.brand{font-size:23px}.hero-inner{padding:44px 18px}
+.trust{padding:12px 15px;grid-template-columns:1fr}.trust div:nth-child(n+2){display:none}
+main{padding:0 15px;margin:28px auto}.controls{grid-template-columns:1fr 1fr}
+.controls input{grid-column:1/-1}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.photo{height:145px}.product-body{padding:11px}.product h3{font-size:12px}
+.price{font-size:13px}.add{padding:8px}.hero-panel{padding:19px}
 }
 </style>
 </head>
 <body>
 
-<div class="topbar">
- PRIN’T’S · LE BON PRODUIT, AU BON ENDROIT.
-</div>
+<div class="topbar">PRIN’T’S · LE BON PRODUIT, AU BON ENDROIT.</div>
 
 <header>
- <div class="nav">
-  <a class="brand" href="#">PrinT<span>’s</span></a>
-  <nav class="navlinks">
-   <a href="#catalogue">Catalogue</a>
-   <a href="#apropos">À propos</a>
-  </nav>
-  <button class="cartbtn" id="openCart">
-   Panier <b id="cartCount">0</b>
-  </button>
- </div>
+<div class="nav">
+<a class="brand" href="#">PrinT<span>’s</span></a>
+<nav class="navlinks">
+<a href="#catalogue">Catalogue</a>
+<a href="#apropos">À propos</a>
+</nav>
+<button class="cartbtn" id="openCart">Panier <b id="cartCount">0</b></button>
+</div>
 </header>
 
 <section class="hero">
- <div class="hero-inner">
-  <div>
-   <div class="eyebrow">La sélection du quotidien</div>
-   <h1>Les petits essentiels,<br>bien choisis.</h1>
-   <p>
-    Découvrez une sélection d’articles pratiques pour le bureau,
-    la maison, la cuisine, la téléphonie et vos déplacements.
-   </p>
-   <div class="hero-actions">
-    <a class="goldbtn" href="#catalogue">Explorer le catalogue</a>
-    <a class="outlinebtn" href="#apropos">Découvrir PrinT’s</a>
-   </div>
-  </div>
-  <div class="hero-panel">
-   <strong>300</strong>
-   <span>références présentées · 6 univers à découvrir</span>
-   <hr style="border:0;border-top:1px solid #ffffff25;margin:20px 0">
-   <span>Catalogue indicatif : modèles, prix et disponibilités à confirmer.</span>
-  </div>
- </div>
+<div class="hero-inner">
+<div>
+<div class="eyebrow">La sélection du quotidien</div>
+<h1>Les petits essentiels,<br>bien choisis.</h1>
+<p>Découvrez une sélection d’articles pratiques pour le bureau, la maison, la cuisine, la téléphonie et vos déplacements.</p>
+<div class="hero-actions">
+<a class="goldbtn" href="#catalogue">Explorer le catalogue</a>
+<a class="outlinebtn" href="#apropos">Découvrir PrinT’s</a>
+</div>
+</div>
+<div class="hero-panel">
+<strong>300</strong>
+<span>références présentées · 6 univers à découvrir</span>
+<hr style="border:0;border-top:1px solid #ffffff25;margin:20px 0">
+<span>Catalogue indicatif : modèles, prix et disponibilités à confirmer.</span>
+</div>
+</div>
 </section>
 
 <div class="trust">
- <div><b>✦ Une sélection variée</b>Des idées utiles pour le quotidien</div>
- <div><b>⌕ Recherche simple</b>Retrouvez rapidement un article</div>
- <div><b>♡ Catalogue évolutif</b>Les références seront vérifiées avant vente</div>
+<div><b>✦ Une sélection variée</b>Des idées utiles pour le quotidien</div>
+<div><b>⌕ Recherche simple</b>Retrouvez rapidement un article</div>
+<div><b>♡ Catalogue évolutif</b>Les références seront vérifiées avant vente</div>
 </div>
 
 <main id="catalogue">
- <div class="section-head">
-  <div>
-   <h2>Notre catalogue</h2>
-   <p id="resultCount">300 références</p>
-  </div>
- </div>
-
- <div class="controls">
-  <input id="search" type="search" placeholder="Rechercher un produit…">
-  <select id="sort">
-   <option value="default">Tri : recommandé</option>
-   <option value="asc">Prix croissant</option>
-   <option value="desc">Prix décroissant</option>
-   <option value="name">Nom A à Z</option>
-  </select>
-  <select id="pageSize">
-   <option value="24">24 produits / page</option>
-   <option value="48">48 produits / page</option>
-   <option value="all">Tout afficher</option>
-  </select>
- </div>
-
- <div class="categories" id="categoryChips"></div>
- <div class="grid" id="productGrid"></div>
-
- <div class="pagination">
-  <button id="prev">← Précédent</button>
-  <span id="pageInfo">Page 1</span>
-  <button id="next">Suivant →</button>
- </div>
-
- <div class="note">
-  <b>Information importante :</b>
-  les photos définitives devront provenir de fournisseurs ou de
-  banques d'images autorisées. Les prix affichés sont indicatifs
-  et non contractuels.
- </div>
+<div class="section-head">
+<div><h2>Notre catalogue</h2><p id="resultCount">300 références</p></div>
+</div>
+<div class="controls">
+<input id="search" type="search" placeholder="Rechercher un produit…">
+<select id="sort">
+<option value="default">Tri : recommandé</option>
+<option value="asc">Prix croissant</option>
+<option value="desc">Prix décroissant</option>
+<option value="name">Nom A à Z</option>
+</select>
+<select id="pageSize">
+<option value="24">24 produits / page</option>
+<option value="48">48 produits / page</option>
+<option value="all">Tout afficher</option>
+</select>
+</div>
+<div class="categories" id="categoryChips"></div>
+<div class="grid" id="productGrid"></div>
+<div class="pagination">
+<button id="prev">← Précédent</button>
+<span id="pageInfo">Page 1</span>
+<button id="next">Suivant →</button>
+</div>
+<div class="note"><b>Information importante :</b> les photos définitives seront ajoutées après vérification de leur correspondance avec les produits et de leurs droits d’utilisation. Les prix affichés sont indicatifs et non contractuels.</div>
 </main>
 
 <section id="apropos" style="max-width:1200px;margin:0 auto;padding:0 22px 35px">
- <div class="section-head">
-  <div>
-   <h2>À propos de PrinT’s</h2>
-   <p>Le bon produit, au bon endroit.</p>
-  </div>
- </div>
- <p style="color:#6f7a8d;font-size:14px;line-height:1.8;max-width:760px">
-  PrinT’s présente une sélection généraliste d’articles pratiques.
-  Notre catalogue évolue au fil de la vérification des références,
-  des prix et des disponibilités auprès des fournisseurs.
- </p>
+<div class="section-head"><div><h2>À propos de PrinT’s</h2><p>Le bon produit, au bon endroit.</p></div></div>
+<p style="color:#6f7a8d;font-size:14px;line-height:1.8;max-width:760px">PrinT’s présente une sélection généraliste d’articles pratiques. Notre catalogue évolue au fil de la vérification des références, des prix et des disponibilités auprès des fournisseurs.</p>
 </section>
 
 <footer>
- <div class="footer-inner">
-  <div>
-   <div class="brand">PrinT<span>’s</span></div>
-   <p>Le bon produit, au bon endroit.<br>
-   Une boutique en ligne en préparation, pensée pour une navigation simple et agréable.</p>
-  </div>
-  <div>
-   <b>Informations</b>
-   <p>Prix et disponibilité à confirmer.<br>
-   Les commandes ne sont pas encore activées sur cette version de démonstration.</p>
-  </div>
- </div>
+<div class="footer-inner">
+<div><div class="brand">PrinT<span>’s</span></div><p>Le bon produit, au bon endroit.<br>Une boutique en ligne en préparation, pensée pour une navigation simple et agréable.</p></div>
+<div><b>Informations</b><p>Prix et disponibilité à confirmer.<br>Les commandes ne sont pas encore activées sur cette version de démonstration.</p></div>
+</div>
 </footer>
 
 <div class="overlay" id="overlay"></div>
-
 <aside class="drawer" id="drawer">
- <div class="drawer-head">
-  <h2 style="margin:0;color:var(--navy)">Votre panier</h2>
-  <button class="close" id="closeCart">Fermer</button>
- </div>
- <div class="cart-items" id="cartItems"></div>
- <div class="cart-total">
-  <span>Total indicatif</span>
-  <span id="cartTotal">0 FCFA</span>
- </div>
- <button class="checkout" id="checkout">Commande bientôt disponible</button>
- <p style="font-size:10px;color:#8a94a4;line-height:1.5">
-  Cette version est une vitrine de démonstration. Aucun paiement ni commande réelle n’est effectué.
- </p>
+<div class="drawer-head"><h2 style="margin:0;color:var(--navy)">Votre panier</h2><button class="close" id="closeCart">Fermer</button></div>
+<div class="cart-items" id="cartItems"></div>
+<div class="cart-total"><span>Total indicatif</span><span id="cartTotal">0 FCFA</span></div>
+<button class="checkout" id="checkout">Commande bientôt disponible</button>
+<p style="font-size:10px;color:#8a94a4;line-height:1.5">Cette version est une vitrine de démonstration. Aucun paiement ni commande réelle n’est effectué.</p>
 </aside>
-<script>
-const products = [
-/* TÉLÉPHONIE — 50 produits */
-["Support de téléphone pliable",1500,"téléphonie"],
-["Support de téléphone de bureau",2000,"téléphonie"],
-["Support voiture universel",2500,"téléphonie"],
-["Câble USB-C 1 m",1000,"téléphonie"],
-["Câble USB-C 2 m",1500,"téléphonie"],
-["Câble Lightning compatible",1500,"téléphonie"],
-["Câble micro-USB",800,"téléphonie"],
-["Chargeur mural USB",2500,"téléphonie"],
-["Adaptateur USB-C",1800,"téléphonie"],
-["Écouteurs filaires",1500,"téléphonie"],
-["Écouteurs sans fil",6500,"téléphonie"],
-["Étui de téléphone transparent",1500,"téléphonie"],
-["Pochette téléphone étanche",2500,"téléphonie"],
-["Protection d'écran",1000,"téléphonie"],
-["Kit nettoyage écran",1200,"téléphonie"],
-["Anneau support téléphone",800,"téléphonie"],
-["Trépied compact téléphone",4500,"téléphonie"],
-["Mini lampe selfie",2500,"téléphonie"],
-["Déclencheur photo Bluetooth",2500,"téléphonie"],
-["Organiseur de câbles",700,"téléphonie"],
-["Porte-téléphone de bureau",2000,"téléphonie"],
-["Support tablette ajustable",5000,"téléphonie"],
-["Housse tablette",4500,"téléphonie"],
-["Adaptateur audio USB-C",1800,"téléphonie"],
-["Hub USB compact",5000,"téléphonie"],
-["Lecteur de cartes mémoire",2500,"téléphonie"],
-["Carte mémoire 32 Go",4000,"téléphonie"],
-["Clé USB 32 Go",3500,"téléphonie"],
-["Pochette accessoires tech",3000,"téléphonie"],
-["Batterie externe compacte",9000,"téléphonie"],
-["Batterie externe grande capacité",14000,"téléphonie"],
-["Ventilateur USB de bureau",3500,"téléphonie"],
-["Lampe USB flexible",2000,"téléphonie"],
-["Câble multi-connecteurs",2500,"téléphonie"],
-["Chargeur voiture USB",3000,"téléphonie"],
-["Support téléphone vélo",3500,"téléphonie"],
-["Pied téléphone de table",1800,"téléphonie"],
-["Mini trépied flexible",3000,"téléphonie"],
-["Étui écouteurs",1200,"téléphonie"],
-["Boîte de rangement câbles",1800,"téléphonie"],
-["Protection caméra téléphone",1000,"téléphonie"],
-["Stylet capacitif",1200,"téléphonie"],
-["Clavier Bluetooth compact",9000,"téléphonie"],
-["Souris Bluetooth",6500,"téléphonie"],
-["Tapis de souris",1500,"téléphonie"],
-["Support ordinateur portable",6500,"téléphonie"],
-["Webcam cache coulissant",700,"téléphonie"],
-["Micro-cravate filaire",3500,"téléphonie"],
-["Mini haut-parleur Bluetooth",8500,"téléphonie"],
-["Pochette ordinateur 14 pouces",7000,"téléphonie"],
 
-/* BUREAU ET ÉTUDES — 50 produits */
-["Cahier A4 grand format",1200,"bureau et études"],
-["Cahier A5",700,"bureau et études"],
-["Carnet de notes",1500,"bureau et études"],
-["Agenda hebdomadaire",2500,"bureau et études"],
-["Bloc-notes repositionnables",1000,"bureau et études"],
-["Papier marque-page adhésif",800,"bureau et études"],
-["Lot de stylos bleus",700,"bureau et études"],
-["Stylos gel multicolores",1500,"bureau et études"],
-["Crayon à papier",300,"bureau et études"],
-["Porte-mines",800,"bureau et études"],
-["Gomme blanche",200,"bureau et études"],
-["Taille-crayon avec réservoir",500,"bureau et études"],
-["Règle 30 cm",400,"bureau et études"],
-["Équerre scolaire",500,"bureau et études"],
-["Rapporteur",400,"bureau et études"],
-["Compas scolaire",1200,"bureau et études"],
-["Trousse simple",1500,"bureau et études"],
-["Trousse double compartiment",2500,"bureau et études"],
-["Pot à crayons",1200,"bureau et études"],
-["Organiseur de bureau",3500,"bureau et études"],
-["Corbeille à courrier",2500,"bureau et études"],
-["Range-documents vertical",3000,"bureau et études"],
-["Chemises cartonnées",1000,"bureau et études"],
-["Pochettes plastiques",800,"bureau et études"],
-["Classeur à anneaux",1800,"bureau et études"],
-["Intercalaires de classeur",700,"bureau et études"],
-["Porte-vues 40 vues",1500,"bureau et études"],
-["Porte-vues 100 vues",2500,"bureau et études"],
-["Enveloppes A4",1000,"bureau et études"],
-["Agrafeuse compacte",1800,"bureau et études"],
-["Boîte d'agrafes",400,"bureau et études"],
-["Dévidoir de ruban adhésif",1000,"bureau et études"],
-["Ruban adhésif transparent",500,"bureau et études"],
-["Ciseaux de bureau",900,"bureau et études"],
-["Colle en bâton",400,"bureau et études"],
-["Correcteur ruban",800,"bureau et études"],
-["Surligneurs assortis",1500,"bureau et études"],
-["Marqueurs permanents",1200,"bureau et études"],
-["Tableau blanc effaçable",6500,"bureau et études"],
-["Marqueurs tableau blanc",1800,"bureau et études"],
-["Effaceur tableau blanc",1000,"bureau et études"],
-["Support livre réglable",4500,"bureau et études"],
-["Lampe de bureau LED",6500,"bureau et études"],
-["Sous-main de bureau",2500,"bureau et études"],
-["Repose-poignet clavier",2500,"bureau et études"],
-["Tapis de souris ergonomique",2000,"bureau et études"],
-["Calculatrice de bureau",3500,"bureau et études"],
-["Porte-cartes de visite",1800,"bureau et études"],
-["Étiquette autocollante",700,"bureau et études"],
-["Sac à dos scolaire",9500,"bureau et études"],
-
-/* MAISON ET RANGEMENT — 50 produits */
-["Boîte de rangement transparente",2500,"maison et rangement"],
-["Panier de rangement tissu",3000,"maison et rangement"],
-["Organiseur de tiroir",1800,"maison et rangement"],
-["Séparateurs de tiroir",1500,"maison et rangement"],
-["Boîte à bijoux",3500,"maison et rangement"],
-["Porte-clés mural",2000,"maison et rangement"],
-["Patères adhésives",1200,"maison et rangement"],
-["Crochets muraux",1000,"maison et rangement"],
-["Range-chaussures compact",5500,"maison et rangement"],
-["Housse de rangement vêtements",2500,"maison et rangement"],
-["Sac de rangement sous lit",3500,"maison et rangement"],
-["Boîte à documents",3000,"maison et rangement"],
-["Panière à linge pliable",4500,"maison et rangement"],
-["Panier multi-usage",2000,"maison et rangement"],
-["Organiseur de placard",3000,"maison et rangement"],
-["Étagère de douche",3500,"maison et rangement"],
-["Porte-savon",900,"maison et rangement"],
-["Distributeur de savon",1800,"maison et rangement"],
-["Porte-brosses à dents",1200,"maison et rangement"],
-["Tapis antidérapant salle de bain",2500,"maison et rangement"],
-["Rideau de douche",3500,"maison et rangement"],
-["Crochet de porte",1500,"maison et rangement"],
-["Boîte à télécommandes",1800,"maison et rangement"],
-["Range-revues",2500,"maison et rangement"],
-["Organiseur de câbles maison",1200,"maison et rangement"],
-["Boîte de rangement pliable",2800,"maison et rangement"],
-["Paniers empilables",3500,"maison et rangement"],
-["Housse de coussin unie",1800,"maison et rangement"],
-["Coussin décoratif",3000,"maison et rangement"],
-["Plaid léger",4500,"maison et rangement"],
-["Paillasson intérieur",2500,"maison et rangement"],
-["Tapis de couloir",5500,"maison et rangement"],
-["Porte-parapluies",4500,"maison et rangement"],
-["Boîte à clés",2200,"maison et rangement"],
-["Organiseur d'entrée",4000,"maison et rangement"],
-["Porte-sacs mural",1500,"maison et rangement"],
-["Porte-rouleau cuisine",1500,"maison et rangement"],
-["Rangement mural multi-poches",2500,"maison et rangement"],
-["Poche de rangement lit",1800,"maison et rangement"],
-["Boîte à couture",2500,"maison et rangement"],
-["Panier rotin synthétique",3500,"maison et rangement"],
-["Organiseur salle de bain",2500,"maison et rangement"],
-["Support sèche-cheveux",1800,"maison et rangement"],
-["Porte-serviettes",2500,"maison et rangement"],
-["Poubelle de bureau",1500,"maison et rangement"],
-["Poubelle à pédale compacte",4500,"maison et rangement"],
-["Bocal de rangement",1200,"maison et rangement"],
-["Lot de boîtes alimentaires",3500,"maison et rangement"],
-["Étiquettes de rangement",700,"maison et rangement"],
-["Sac de rangement de voyage",2500,"maison et rangement"],
-
-/* ACCESSOIRES DU QUOTIDIEN — 50 produits */
-["Parapluie pliable",3500,"accessoires du quotidien"],
-["Parapluie automatique",5500,"accessoires du quotidien"],
-["Gourde réutilisable",2500,"accessoires du quotidien"],
-["Bouteille isotherme",4500,"accessoires du quotidien"],
-["Porte-cartes compact",1800,"accessoires du quotidien"],
-["Portefeuille minimaliste",3000,"accessoires du quotidien"],
-["Porte-monnaie zippé",1500,"accessoires du quotidien"],
-["Porte-clés métal",800,"accessoires du quotidien"],
-["Pochette de voyage",2500,"accessoires du quotidien"],
-["Sac tote bag",1800,"accessoires du quotidien"],
-["Sac pliable réutilisable",1200,"accessoires du quotidien"],
-["Sac banane",3500,"accessoires du quotidien"],
-["Pochette téléphone",1800,"accessoires du quotidien"],
-["Étui lunettes",1200,"accessoires du quotidien"],
-["Chiffon microfibre lunettes",500,"accessoires du quotidien"],
-["Boîte à pilules hebdomadaire",1000,"accessoires du quotidien"],
-["Miroir de poche",800,"accessoires du quotidien"],
-["Peigne pliable",700,"accessoires du quotidien"],
-["Brosse à cheveux compacte",1500,"accessoires du quotidien"],
-["Porte-badge",500,"accessoires du quotidien"],
-["Lanière porte-clés",700,"accessoires du quotidien"],
-["Carnet de poche",900,"accessoires du quotidien"],
-["Mini lampe torche LED",1800,"accessoires du quotidien"],
-["Lampe de lecture rechargeable",3500,"accessoires du quotidien"],
-["Réveil de voyage",3000,"accessoires du quotidien"],
-["Bouchons d'oreilles réutilisables",1000,"accessoires du quotidien"],
-["Masque de sommeil",1200,"accessoires du quotidien"],
-["Coussin de voyage",3500,"accessoires du quotidien"],
-["Étiquette bagage",700,"accessoires du quotidien"],
-["Balance de bagage",3500,"accessoires du quotidien"],
-["Organiseur de sac à main",2500,"accessoires du quotidien"],
-["Porte-gourde",1200,"accessoires du quotidien"],
-["Étui passeport",1800,"accessoires du quotidien"],
-["Porte-documents de voyage",3000,"accessoires du quotidien"],
-["Pochette imperméable",1800,"accessoires du quotidien"],
-["Mini trousse de couture",1500,"accessoires du quotidien"],
-["Kit nettoyage chaussures",2500,"accessoires du quotidien"],
-["Chausse-pied compact",800,"accessoires du quotidien"],
-["Rouleau anti-peluches",1200,"accessoires du quotidien"],
-["Brosse anti-poussière",1500,"accessoires du quotidien"],
-["Pince multi-usage domestique",1000,"accessoires du quotidien"],
-["Mètre ruban",700,"accessoires du quotidien"],
-["Mini niveau à bulle",1000,"accessoires du quotidien"],
-["Cadenas à code pour bagage",2500,"accessoires du quotidien"],
-["Sangle de valise",1500,"accessoires du quotidien"],
-["Porte-gobelet pliable",1200,"accessoires du quotidien"],
-["Pochette zippée multi-usage",1000,"accessoires du quotidien"],
-["Étui de rangement écouteurs",900,"accessoires du quotidien"],
-["Sac à dos pliable",4500,"accessoires du quotidien"],
-["Porte-clés lampe LED",1200,"accessoires du quotidien"],
-
-/* CUISINE — 50 produits */
-["Bouteille d'huile verseuse",1800,"cuisine"],
-["Distributeur de savon vaisselle",2000,"cuisine"],
-["Égouttoir à vaisselle compact",4500,"cuisine"],
-["Tapis égouttoir",1800,"cuisine"],
-["Porte-éponge évier",1200,"cuisine"],
-["Brosse vaisselle",800,"cuisine"],
-["Lot de spatules silicone",2500,"cuisine"],
-["Louche cuisine",900,"cuisine"],
-["Pince de cuisine",1200,"cuisine"],
-["Fouet inox",1000,"cuisine"],
-["Éplucheur légumes",800,"cuisine"],
-["Râpe multi-usage",1800,"cuisine"],
-["Planche à découper",2000,"cuisine"],
-["Couteau de cuisine basique",1800,"cuisine"],
-["Ciseaux de cuisine",1500,"cuisine"],
-["Ouvre-bocal",1200,"cuisine"],
-["Ouvre-bouteille",700,"cuisine"],
-["Doseur gradué",1200,"cuisine"],
-["Cuillères doseuses",1000,"cuisine"],
-["Balance de cuisine",4500,"cuisine"],
-["Minuteur de cuisine",1500,"cuisine"],
-["Thermomètre alimentaire",2500,"cuisine"],
-["Moule à glaçons silicone",1000,"cuisine"],
-["Bac à glaçons avec couvercle",1500,"cuisine"],
-["Boîte à lunch",3000,"cuisine"],
-["Sac repas isotherme",3500,"cuisine"],
-["Gourde enfant",2500,"cuisine"],
-["Boîte à épices",3000,"cuisine"],
-["Pots à épices avec étiquettes",3500,"cuisine"],
-["Plateau de service",2500,"cuisine"],
-["Dessous de plat",1000,"cuisine"],
-["Dessous de verre",800,"cuisine"],
-["Set de table",1200,"cuisine"],
-["Tablier de cuisine",1800,"cuisine"],
-["Manique de cuisine",1000,"cuisine"],
-["Gant de four",1500,"cuisine"],
-["Torchons de cuisine lot de 2",1500,"cuisine"],
-["Essuie-tout lavable",2000,"cuisine"],
-["Passoire pliable",1800,"cuisine"],
-["Entonnoir pliable",900,"cuisine"],
-["Presse-ail manuel",1200,"cuisine"],
-["Presse-agrumes manuel",1800,"cuisine"],
-["Mélangeur manuel",1500,"cuisine"],
-["Fermeture de sachets",700,"cuisine"],
-["Pinces alimentaires",900,"cuisine"],
-["Boîte à pain",4500,"cuisine"],
-["Bocal hermétique",1800,"cuisine"],
-["Organiseur sous évier",3500,"cuisine"],
-["Range-couverts",1800,"cuisine"],
-["Support rouleau essuie-tout",1500,"cuisine"],
-
-/* LOISIRS ET VOYAGE — 50 produits */
-["Jeu de cartes classique",800,"loisirs et voyage"],
-["Dominos",1500,"loisirs et voyage"],
-["Puzzle 100 pièces",2500,"loisirs et voyage"],
-["Puzzle 500 pièces",4500,"loisirs et voyage"],
-["Jeu de mémoire",2000,"loisirs et voyage"],
-["Jeu de société familial",6500,"loisirs et voyage"],
-["Carnet de voyage",1800,"loisirs et voyage"],
-["Journal de lecture",1500,"loisirs et voyage"],
-["Livre de coloriage",1200,"loisirs et voyage"],
-["Crayons de couleur",1800,"loisirs et voyage"],
-["Kit dessin débutant",3500,"loisirs et voyage"],
-["Pochette loisirs créatifs",2500,"loisirs et voyage"],
-["Set de pinceaux",1500,"loisirs et voyage"],
-["Bloc papier dessin",1800,"loisirs et voyage"],
-["Kit origami",1200,"loisirs et voyage"],
-["Corde à sauter",1500,"loisirs et voyage"],
-["Bande élastique fitness légère",1800,"loisirs et voyage"],
-["Tapis de yoga",8500,"loisirs et voyage"],
-["Bouteille sport",2500,"loisirs et voyage"],
-["Serviette sport microfibre",2000,"loisirs et voyage"],
-["Sac de sport",6500,"loisirs et voyage"],
-["Sac de voyage cabine",12000,"loisirs et voyage"],
-["Organiseur valise lot de 3",4500,"loisirs et voyage"],
-["Cube de rangement valise",2500,"loisirs et voyage"],
-["Pochette chaussures voyage",1500,"loisirs et voyage"],
-["Pèse-bagage compact",3500,"loisirs et voyage"],
-["Adaptateur universel voyage",6500,"loisirs et voyage"],
-["Étiquette valise colorée",700,"loisirs et voyage"],
-["Porte-passeport",1800,"loisirs et voyage"],
-["Coussin gonflable voyage",2500,"loisirs et voyage"],
-["Masque sommeil voyage",1200,"loisirs et voyage"],
-["Gourde pliable",1800,"loisirs et voyage"],
-["Sac pique-nique isotherme",4500,"loisirs et voyage"],
-["Boîte repas compartimentée",3000,"loisirs et voyage"],
-["Couverture pique-nique",5500,"loisirs et voyage"],
-["Lampe camping rechargeable",6500,"loisirs et voyage"],
-["Lanterne LED camping",5000,"loisirs et voyage"],
-["Sac étanche",3500,"loisirs et voyage"],
-["Pochette téléphone étanche",2500,"loisirs et voyage"],
-["Mini jumelles loisirs",6500,"loisirs et voyage"],
-["Carnet de randonnée",1500,"loisirs et voyage"],
-["Sifflet de sport",500,"loisirs et voyage"],
-["Frisbee",1200,"loisirs et voyage"],
-["Ballon souple loisirs",2500,"loisirs et voyage"],
-["Pompe à ballon manuelle",1800,"loisirs et voyage"],
-["Jeu de raquettes léger",4500,"loisirs et voyage"],
-["Pochette accessoires voyage",2500,"loisirs et voyage"],
-["Sac à dos randonnée léger",9500,"loisirs et voyage"],
-["Hamac de voyage",8500,"loisirs et voyage"],
-["Trousse de toilette suspendue",3500,"loisirs et voyage"]
-];
-
-const categoryNames = [
-"Toutes",
-"téléphonie",
-"bureau et études",
-"maison et rangement",
-"accessoires du quotidien",
-"cuisine",
-"loisirs et voyage"
-];
-
-const productsData = products.map((p,i)=>({
- id:i+1,
- name:p[0],
- price:p[1],
- category:p[2],
- description:p[0]+" pratique pour le quotidien."
-}));
-</script>
-<script>
-let activeCategory="Toutes";
-let page=1;
-let cart={};
-
-const $=id=>document.getElementById(id);
-
-const money=n=>
- new Intl.NumberFormat("fr-FR").format(n)+" FCFA";
-
-function filtered(){
- let q=$("search").value.trim().toLowerCase();
-
- let list=productsData.filter(p=>
-  (activeCategory==="Toutes"||p.category===activeCategory)&&
-  (!q||(p.name+" "+p.category).toLowerCase().includes(q))
- );
-
- const s=$("sort").value;
-
- if(s==="asc")list.sort((a,b)=>a.price-b.price);
- if(s==="desc")list.sort((a,b)=>b.price-a.price);
- if(s==="name")list.sort((a,b)=>a.name.localeCompare(b.name,"fr"));
-
- return list;
-}
-
-function renderChips(){
- $("categoryChips").innerHTML=categoryNames.map(c=>
- `<button class="chip ${c===activeCategory?"active":""}" data-cat="${c}">
- ${c==="Toutes"?"Toutes les catégories":c}
- </button>`
- ).join("");
-
- document.querySelectorAll("[data-cat]").forEach(b=>{
-  b.onclick=()=>{
-   activeCategory=b.dataset.cat;
-   page=1;
-   renderChips();
-   renderProducts();
-  };
- });
-}
-
-function renderProducts(){
- let list=filtered();
-
- let size=$("pageSize").value==="all"
-  ?list.length:Number($("pageSize").value);
-
- let pages=Math.max(1,Math.ceil(list.length/size));
-
- page=Math.min(page,pages);
-
- let start=(page-1)*size;
- let shown=list.slice(start,start+size);
-
- $("resultCount").textContent=
- list.length+" produit(s) trouvé(s)";
-
- $("productGrid").innerHTML=shown.length
- ?shown.map(p=>`
-  <article class="product">
-   <div class="photo">
-    <span class="tag">Photo à ajouter</span>
-    <div class="placeholder">
-     <span class="camera">▧</span>
-     <small>PHOTO PRODUIT À VALIDER</small>
-    </div>
-   </div>
-
-   <div class="product-body">
-    <div class="category">${p.category}</div>
-    <h3>${p.name}</h3>
-    <p class="desc">${p.description}</p>
-
-    <div class="product-foot">
-     <div class="price">
-      ${money(p.price)}
-      <br><small>prix indicatif</small>
-     </div>
-     <button class="add" data-add="${p.id}">
-      Ajouter +
-     </button>
-    </div>
-   </div>
-  </article>
- `).join("")
- :`<div class="empty">Aucun produit trouvé.</div>`;
-
- document.querySelectorAll("[data-add]").forEach(b=>{
-  b.onclick=()=>addToCart(Number(b.dataset.add));
- });
-
- $("pageInfo").textContent=`Page ${page} / ${pages}`;
-
- $("prev").disabled=page<=1;
- $("next").disabled=page>=pages;
-}
-
-function addToCart(id){
- cart[id]=(cart[id]||0)+1;
- renderCart();
- openDrawer();
-}
-
-function renderCart(){
- let entries=Object.entries(cart);
-
- $("cartCount").textContent=
- entries.reduce((s,[id,q])=>s+q,0);
-
- $("cartItems").innerHTML=entries.length
- ?entries.map(([id,q])=>{
-  let p=productsData.find(x=>x.id===Number(id));
-
-  return `
-   <div class="cart-row">
-    <div>
-     <b>${p.name}</b>
-     <div class="qty">
-      <button data-dec="${id}">−</button>
-      <span>${q}</span>
-      <button data-inc="${id}">+</button>
-     </div>
-    </div>
-    <b>${money(p.price*q)}</b>
-   </div>
-  `;
- }).join("")
- :`<p style="color:#8490a2;text-align:center;padding:35px 0">
- Votre panier est vide.
- </p>`;
-
- let total=entries.reduce((s,[id,q])=>
-  s+productsData.find(x=>x.id===Number(id)).price*q,0
- );
-
- $("cartTotal").textContent=money(total);
-
- document.querySelectorAll("[data-dec]").forEach(b=>{
-  b.onclick=()=>{
-   let id=b.dataset.dec;
-   cart[id]--;
-   if(cart[id]<=0)delete cart[id];
-   renderCart();
-  };
- });
-
- document.querySelectorAll("[data-inc]").forEach(b=>{
-  b.onclick=()=>{
-   let id=b.dataset.inc;
-   cart[id]++;
-   renderCart();
-  };
- });
-}
-
-function openDrawer(){
- $("drawer").classList.add("open");
- $("overlay").classList.add("open");
-}
-
-function closeDrawer(){
- $("drawer").classList.remove("open");
- $("overlay").classList.remove("open");
-}
-
-$("openCart").onclick=openDrawer;
-$("closeCart").onclick=closeDrawer;
-$("overlay").onclick=closeDrawer;
-
-$("search").addEventListener("input",()=>{
- page=1;
- renderProducts();
-});
-
-$("sort").onchange=()=>{
- page=1;
- renderProducts();
-};
-
-$("pageSize").onchange=()=>{
- page=1;
- renderProducts();
-};
-
-$("prev").onclick=()=>{
- page--;
- renderProducts();
- window.scrollTo({top:$("catalogue").offsetTop-90,behavior:"smooth"});
-};
-
-$("next").onclick=()=>{
- page++;
- renderProducts();
- window.scrollTo({top:$("catalogue").offsetTop-90,behavior:"smooth"});
-};
-
-$("checkout").onclick=()=>{
- alert("La commande sera activée après validation des fournisseurs, des prix et des modalités de livraison.");
-};
-
-renderChips();
-renderProducts();
-renderCart();
-
-</script>
-</body>
-</html>
+<div class="gallery-modal" id="galleryModal">
+<div class="gallery-box">
+<div class="gallery-head">
+<h3 id="galleryTitle">Photos du produit</h3>
+<button class="close" id="closeGallery">Fermer</button>
+</div>
+<div class="gallery-main" id="galleryMain"></div>
+<div class="gallery-controls">
+<button id="galleryPrev">←</button>
+<span id="galleryCounter">0 / 0</span>
+<button id="galleryNext">→</button>
+</div>
+<div class="gallery-thumbs" id="galleryThumbs"></div>
+</div>
+</div>
