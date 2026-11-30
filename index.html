@@ -2518,25 +2518,37 @@ input:focus-visible,select:focus-visible{
       <input id="customerPhone" type="tel"
         placeholder="Ex. : 01 XX XX XX XX" autocomplete="tel">
 
-      <label for="deliveryCountry">Pays</label>
-      <input id="deliveryCountry" list="countryOptions"
-        value="Bénin" placeholder="Choisir votre pays">
-      <datalist id="countryOptions">
-        <option value="Bénin">
-        <option value="Togo">
-        <option value="Niger">
-        <option value="Nigeria">
-        <option value="Ghana">
-        <option value="Côte d’Ivoire">
-        <option value="Burkina Faso">
-        <option value="Sénégal">
-        <option value="Mali">
-        <option value="Cameroun">
-        <option value="France">
-        <option value="Belgique">
-        <option value="Canada">
-        <option value="Autre pays">
-      </datalist>
+      <label for="deliveryCountry">Pays de livraison</label>
+<select id="deliveryCountry">
+  <option value="BJ" selected>🇧🇯 Bénin</option>
+  <option value="TG">🇹🇬 Togo</option>
+  <option value="NE">🇳🇪 Niger</option>
+  <option value="NG">🇳🇬 Nigeria</option>
+  <option value="GH">🇬🇭 Ghana</option>
+  <option value="CI">🇨🇮 Côte d’Ivoire</option>
+  <option value="BF">🇧🇫 Burkina Faso</option>
+  <option value="SN">🇸🇳 Sénégal</option>
+  <option value="ML">🇲🇱 Mali</option>
+  <option value="CM">🇨🇲 Cameroun</option>
+  <option value="FR">🇫🇷 France</option>
+  <option value="BE">🇧🇪 Belgique</option>
+  <option value="CA">🇨🇦 Canada</option>
+  <option value="OTHER">🌍 Autre pays</option>
+</select>
+
+<div id="otherCountryField" hidden>
+  <label for="deliveryCountryOther">Précisez le pays</label>
+  <input id="deliveryCountryOther" type="text"
+    placeholder="Nom du pays">
+</div>
+
+<label for="deliveryCity">Ville / Commune</label>
+<select id="deliveryCity">
+  <option value="">Choisir d’abord un pays</option>
+</select>
+
+<input id="deliveryCityOther" type="text"
+  placeholder="Saisir votre ville" hidden>
 
       <label for="deliveryCity">Ville / Commune</label>
       <input id="deliveryCity" type="text"
