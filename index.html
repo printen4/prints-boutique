@@ -4251,15 +4251,18 @@ const deliveryCities={
 function updateDeliveryFields(){
  const country=$("deliveryCountry").value;
  const isBenin=country==="BJ";
- const cities=deliveryCities[country]||[];
  const citySelect=$("deliveryCity");
+ const cities=deliveryCities[country]||[];
 
  citySelect.innerHTML=
   '<option value="">Choisir une ville / commune</option>'+
   cities.map(city=>`<option value="${city}">${city}</option>`).join("")+
   '<option value="__other__">Autre ville / commune…</option>';
 
+ citySelect.value="";
+ $("deliveryCityOther").value="";
  $("deliveryCityOther").hidden=true;
+
  $("otherCountryField").hidden=country!=="OTHER";
  $("beninDistrictField").hidden=!isBenin;
  $("internationalAddressField").hidden=isBenin;
