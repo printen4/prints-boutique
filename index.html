@@ -1627,7 +1627,188 @@ input:focus-visible,select:focus-visible{
   .brand-story h2{font-size:36px}
   .brand-story-lead{font-size:15px}
 }
+/* ===== PRINT'S — SIGNATURE BLEU NUIT & OR ===== */
 
+:root{
+  --navy:#101b33;
+  --navy2:#1b2b49;
+  --gold:#d6b15e;
+  --cream:#f7f3eb;
+  --ink:#17233a;
+  --line:#e7dfd2;
+  --shadow:0 18px 45px rgba(16,27,51,.12);
+}
+
+.topbar,
+.premium-footer{
+  background:linear-gradient(120deg,#0c1529,#1b2b49);
+}
+
+.brand span,
+.footer-brand span{
+  color:#e0bd76;
+}
+
+.eyebrow,
+.brand-story-kicker,
+.footer-slogan{
+  color:#b99555;
+}
+
+.goldbtn,
+.cartbtn,
+.checkout{
+  background:linear-gradient(135deg,#d9b96f,#ad8846);
+  color:#101b33;
+  border:1px solid #e3c984;
+  box-shadow:0 5px 16px rgba(173,136,70,.18);
+}
+
+.goldbtn:hover,
+.checkout:hover{
+  background:#edcf8c;
+}
+
+.brand-story{
+  background:linear-gradient(135deg,#f8f4ec,#eee5d5);
+}
+
+.brand-story-link{
+  background:#101b33;
+  border-color:#c7a45f;
+}
+
+.brand-story-link:hover{
+  background:#263c60;
+  border-color:#e0bd76;
+}
+
+/* PANIER HAUT DE GAMME */
+
+.drawer{
+  background:linear-gradient(160deg,#fffdf8,#f3eee4);
+  border-left:3px solid #c7a45f;
+  box-shadow:-18px 0 55px rgba(10,20,40,.22);
+}
+
+.drawer-head{
+  border-bottom:1px solid #d6bd8c;
+  padding-bottom:18px;
+}
+
+.drawer-head h2{
+  color:#101b33 !important;
+  font-family:Georgia,serif;
+  font-size:25px;
+  font-weight:400;
+}
+
+.close{
+  background:#101b33;
+  color:#f4dfad;
+  border:1px solid #c7a45f;
+  border-radius:3px;
+}
+
+.drawer label{
+  color:#17233a;
+  letter-spacing:.2px;
+}
+
+.drawer input{
+  border:1px solid #d5c39f !important;
+  background:#fffdf8 !important;
+  border-radius:4px !important;
+}
+
+.drawer input:focus{
+  outline:2px solid #d6b15e;
+}
+
+.cart-row{
+  border-bottom:1px solid #e1d4bb;
+  padding:16px 0;
+}
+
+.qty button{
+  background:#101b33;
+  color:#f4dfad;
+  border:1px solid #c7a45f;
+}
+
+.cart-total{
+  border-top:2px solid #c7a45f;
+  color:#101b33;
+  padding-top:18px;
+  font-size:16px;
+}
+
+.checkout{
+  border-radius:4px;
+  padding:16px;
+  font-size:12px;
+  letter-spacing:1px;
+}
+
+/* RÉSEAUX SOCIAUX */
+
+.footer-social-block{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:13px;
+}
+
+.footer-social-block h3{
+  margin:5px 0 10px;
+  color:#e0bd76;
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.footer-social-block a,
+.footer-links-block a{
+  color:#eee7da;
+  font-size:12px;
+  text-decoration:none;
+  transition:color .2s ease;
+}
+
+.footer-social-block a:hover,
+.footer-links-block a:hover{
+  color:#e0bd76;
+}
+
+.footer-whatsapp{
+  display:inline-block;
+  margin-top:12px;
+  padding:12px 15px;
+  background:#d6b15e;
+  color:#101b33;
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:.5px;
+  text-decoration:none;
+}
+
+.premium-footer-inner{
+  grid-template-columns:1.3fr .7fr 1fr 1fr;
+  gap:35px;
+}
+
+@media(max-width:900px){
+  .premium-footer-inner{
+    grid-template-columns:1fr 1fr;
+    gap:35px 25px;
+  }
+}
+
+@media(max-width:480px){
+  .premium-footer-inner{
+    grid-template-columns:1fr;
+    gap:28px;
+  }
+}
 </style>
 </head>
 <body>
@@ -1759,29 +1940,33 @@ input:focus-visible,select:focus-visible{
 
     <div class="footer-brand-block">
       <div class="footer-brand">PrinT<span>’s</span></div>
-      <div class="footer-slogan">
-        Le bon produit, au bon endroit.
-      </div>
-      <p>
-        Une sélection pensée pour le quotidien.
-        Un univers simple, élégant et accessible.
-      </p>
+      <div class="footer-slogan">Le bon produit, au bon endroit.</div>
+      <p>Une sélection pensée pour le quotidien. Un univers élégant, pratique et accessible.</p>
+      <a class="footer-whatsapp" href="https://wa.me/2290157218653" target="_blank" rel="noopener">
+        CONTACTER PRIN’T’S SUR WHATSAPP ↗
+      </a>
     </div>
 
     <div class="footer-links-block">
       <h3>EXPLORER</h3>
       <a href="#catalogue">Notre catalogue</a>
       <a href="#apropos">Notre univers</a>
-      <a href="#top">Retour en haut ↑</a>
+      <a href="#">Retour en haut ↑</a>
+    </div>
+
+    <div class="footer-social-block">
+      <h3>RETROUVEZ-NOUS</h3>
+      <a href="https://www.tiktok.com/@prints001" target="_blank" rel="noopener">TikTok · @prints001 ↗</a>
+      <a href="https://www.instagram.com/prints001/" target="_blank" rel="noopener">Instagram · @prints001 ↗</a>
+      <a href="https://www.facebook.com/prints001" target="_blank" rel="noopener">Facebook · prints001 ↗</a>
+      <a href="https://www.youtube.com/@prints001" target="_blank" rel="noopener">YouTube · @prints001 ↗</a>
+      <a href="https://wa.me/2290157218653" target="_blank" rel="noopener">WhatsApp · Nous écrire ↗</a>
     </div>
 
     <div class="footer-info-block">
       <h3>INFORMATIONS</h3>
       <p>Prix et disponibilités à confirmer.</p>
-      <p>
-        Les commandes ne sont pas encore activées
-        sur cette version de démonstration.
-      </p>
+      <p>Les commandes ne sont pas encore activées sur cette version de démonstration.</p>
     </div>
 
   </div>
