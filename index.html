@@ -3970,6 +3970,64 @@ let currentGalleryIndex=0;
 const $=id=>document.getElementById(id);
 
 const money=n=>new Intl.NumberFormat("fr-FR").format(n)+" FCFA";
+ let currentOrderRecord=null;
+
+function getOrderHistory(){
+  try{
+    return JSON.parse(
+      localStorage.getItem("prints_boutique_orders")||"[]"
+    );
+  }catch(error){
+    return [];
+  }
+}
+
+function escapeHistoryText(value){
+  return String(value).replace(/[&<>"']/g,c=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
+}
+
+function renderOrderHistory(){
+  const orders=getOrderHistory();
+  const list=$("orderHistoryList");
+
+  if(!orders.length){
+    list.innerHTML="<p>Vous n'avez pas encore de demande enregistrée.</p>";
+    return;
+  }
+
+  list.innerHTML=orders.map(order=>`
+    <article style="padding:15px;margin-bottom:14px;background:#f1eee6;border-left:3px solid #b58a45;">
+      <strong>${escapeHistoryText(order.reference)}</strong>
+      <p>${escapeHistoryText(order.date)}</p>
+      <p><strong>Statut :</strong> ${escapeHistoryText(order.status)}</p>
+      <details>
+        <summary style="cursor:pointer;color:#98733c;font-weight:bold;">Voir le récapitulatif</summary>
+        <pre style="white-space:pre-wrap;font:12px Arial;overflow-wrap:anywhere;">${escapeHistoryText(order.text)}</pre>
+      </details>
+    </article>
+  `).join("");
+}
+
+$("openOrderHistory").onclick=()=>{
+  renderOrderHistory();
+  $("orderHistoryModal").classList.add("open");
+};
+
+$("closeOrderHistory").onclick=()=>{
+  $("orderHistoryModal").classList.remove("open");
+};
+
+$("orderHistoryModal").onclick=e=>{
+  if(e.target===$("orderHistoryModal")){
+    $("orderHistoryModal").classList.remove("open");
+  }
+};
 // SAUVEGARDE DU PANIER ET DE LA DESTINATION
 
 function saveCartState(){
