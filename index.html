@@ -4402,7 +4402,16 @@ mobileNav.querySelectorAll("a").forEach(link=>{
 
 restoreCartState();
 
-$("deliveryDestination").addEventListener("input",saveCartState);
+updateDeliveryFields();
+
+$("deliveryCountry").addEventListener("input",()=>{
+ updateDeliveryFields();
+ saveCartState();
+});
+
+$("deliveryCity").addEventListener("input",saveCartState);
+$("deliveryDistrict").addEventListener("input",saveCartState);
+$("deliveryAddress").addEventListener("input",saveCartState);
 $("customerName").addEventListener("input",saveCartState);
 $("customerPhone").addEventListener("input",saveCartState);
  renderChips();
