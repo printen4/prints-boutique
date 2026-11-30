@@ -2065,6 +2065,201 @@ input:focus-visible,select:focus-visible{
     max-width:100%;
   }
 }
+
+/* ===== PANIER — VERSION COMPACTE ET MOBILE ===== */
+
+.drawer{
+  display:flex;
+  flex-direction:column;
+  height:100vh;
+  height:100dvh;
+  max-height:100dvh;
+  padding:16px;
+  overflow:hidden;
+  background:#fbf8f1;
+}
+
+.drawer-head{
+  flex-shrink:0;
+  padding-bottom:12px;
+}
+
+.drawer-head h2{
+  color:#101b33 !important;
+  font-family:Georgia,serif;
+  font-size:23px;
+}
+
+.drawer-scroll{
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:8px 2px 15px;
+}
+
+.delivery-form{
+  padding:10px 12px 14px;
+  border:1px solid #dfc995;
+  border-radius:8px;
+  background:#fffdf8;
+}
+
+.delivery-form h3,
+.cart-section-title{
+  color:#a78343;
+  font-size:10px;
+  letter-spacing:1.5px;
+  margin:0 0 12px;
+}
+
+.delivery-form label{
+  display:block;
+  margin:8px 0 4px;
+  color:#26334a;
+  font-size:11px;
+  font-weight:700;
+}
+
+.delivery-form input,
+.delivery-form textarea{
+  box-sizing:border-box;
+  width:100%;
+  padding:9px 10px;
+  border:1px solid #d9cfbc;
+  border-radius:5px;
+  background:white;
+  color:#17233a;
+  font:13px Arial,sans-serif;
+}
+
+.delivery-form textarea{
+  resize:vertical;
+}
+
+.delivery-form input:focus,
+.delivery-form textarea:focus{
+  outline:2px solid #d6b15e;
+}
+
+.cart-section-title{
+  margin:18px 2px 5px;
+}
+
+.cart-items{
+  overflow:visible;
+  padding:4px 0;
+}
+
+.cart-row{
+  align-items:center;
+  gap:8px;
+  padding:12px 4px;
+}
+
+.qty{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  margin-top:8px;
+  padding:4px 7px;
+  border:1px solid #d6b15e;
+  border-radius:6px;
+  background:#fffaf0;
+}
+
+.qty span{
+  min-width:18px;
+  text-align:center;
+  color:#101b33;
+  font-weight:800;
+}
+
+.qty button{
+  width:32px;
+  height:32px;
+  border:1px solid #c7a45f;
+  border-radius:5px;
+  background:#101b33;
+  color:#f4dfad;
+  font-size:19px;
+  font-weight:bold;
+}
+
+.clear-cart{
+  width:100%;
+  padding:9px;
+  margin:8px 0;
+  border:1px solid #dfc995;
+  border-radius:5px;
+  background:#fff;
+  color:#9a4545;
+}
+
+.drawer-bottom{
+  flex-shrink:0;
+  padding:12px 2px 5px;
+  border-top:2px solid #c7a45f;
+  background:#fbf8f1;
+  box-shadow:0 -8px 18px rgba(16,27,51,.06);
+}
+
+.drawer-bottom .cart-total,
+.drawer-fee,
+.drawer-grand-total{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:5px 2px;
+  color:#17233a;
+  font-size:12px;
+}
+
+.drawer-grand-total{
+  padding:8px 2px;
+  border-top:1px solid #dfc995;
+  font-size:14px;
+  font-weight:900;
+}
+
+.drawer-bottom .checkout{
+  width:100%;
+  margin-top:8px;
+  padding:14px;
+  border:1px solid #e3c984;
+  border-radius:5px;
+  background:linear-gradient(135deg,#e2c477,#b18a47);
+  color:#101b33;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.drawer-disclaimer{
+  margin:7px 0 0;
+  color:#818898;
+  font-size:9px;
+  line-height:1.35;
+  text-align:center;
+}
+
+[hidden]{
+  display:none !important;
+}
+
+@media(max-width:480px){
+  .drawer{
+    padding:12px;
+  }
+
+  .drawer-head h2{
+    font-size:21px;
+  }
+
+  .drawer-bottom .checkout{
+    padding:13px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -2302,59 +2497,101 @@ input:focus-visible,select:focus-visible{
 
 
 <div class="overlay" id="overlay"></div>
+
 <aside class="drawer" id="drawer">
-<div class="drawer-head"><h2 style="margin:0;color:var(--navy)">Votre panier</h2><button class="close" id="closeCart">Fermer</button></div>
-<div style="padding:14px 0;border-top:1px solid var(--line)">
-  <label for="deliveryDestination" style="display:block;font-size:12px;font-weight:bold;margin-bottom:7px">
-    Destination de livraison
-  </label>
-  <input id="deliveryDestination" type="text"
-    placeholder="Commune et quartier"
-    style="width:100%;padding:12px;border:1px solid var(--line);border-radius:2px;background:white">
-</div>
- <div style="padding:14px 0;border-top:1px solid var(--line)">
-  <label for="customerName" style="display:block;font-size:12px;font-weight:bold;margin-bottom:7px">
-    Nom et prénom
-  </label>
-  <input id="customerName" type="text"
-    placeholder="Votre nom complet"
-    autocomplete="name"
-    style="width:100%;padding:12px;border:1px solid var(--line);border-radius:2px;background:white">
-</div>
 
-<div style="padding:0 0 14px">
-  <label for="customerPhone" style="display:block;font-size:12px;font-weight:bold;margin-bottom:7px">
-    Numéro de téléphone
-  </label>
-  <input id="customerPhone" type="tel"
-    placeholder="Ex. : 01 XX XX XX XX"
-    autocomplete="tel"
-    style="width:100%;padding:12px;border:1px solid var(--line);border-radius:2px;background:white">
-</div>
- <div class="cart-items" id="cartItems"></div>
- 
-<button id="clearCart"
- style="width:100%;padding:10px;margin:12px 0;background:#fff;border:1px solid #ddd;color:#b33;cursor:pointer">
- Vider le panier
-</button>
-<div class="cart-total">
-  <span>Sous-total des produits</span>
-  <span id="cartTotal">0 FCFA</span>
-</div>
+  <div class="drawer-head">
+    <h2>Votre panier</h2>
+    <button class="close" id="closeCart">Fermer</button>
+  </div>
 
-<div style="display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px">
-  <span>Frais de livraison</span>
-  <b id="deliveryFee">À confirmer</b>
-</div>
+  <div class="drawer-scroll">
 
-<div style="display:flex;justify-content:space-between;gap:12px;padding:14px 0;font-weight:900">
-  <span>Total à payer</span>
-  <span id="grandTotal">À confirmer</span>
-</div>
+    <section class="delivery-form">
+      <h3>COORDONNÉES DE LIVRAISON</h3>
 
-<button class="checkout" id="checkout">Vérifier ma demande</button>
-<p style="font-size:10px;color:#8a94a4;line-height:1.5">Cette version est une vitrine de démonstration. Aucun paiement ni commande réelle n’est effectué.</p>
+      <label for="customerName">Nom et prénom</label>
+      <input id="customerName" type="text"
+        placeholder="Votre nom complet" autocomplete="name">
+
+      <label for="customerPhone">Téléphone</label>
+      <input id="customerPhone" type="tel"
+        placeholder="Ex. : 01 XX XX XX XX" autocomplete="tel">
+
+      <label for="deliveryCountry">Pays</label>
+      <input id="deliveryCountry" list="countryOptions"
+        value="Bénin" placeholder="Choisir votre pays">
+      <datalist id="countryOptions">
+        <option value="Bénin">
+        <option value="Togo">
+        <option value="Niger">
+        <option value="Nigeria">
+        <option value="Ghana">
+        <option value="Côte d’Ivoire">
+        <option value="Burkina Faso">
+        <option value="Sénégal">
+        <option value="Mali">
+        <option value="Cameroun">
+        <option value="France">
+        <option value="Belgique">
+        <option value="Canada">
+        <option value="Autre pays">
+      </datalist>
+
+      <label for="deliveryCity">Ville / Commune</label>
+      <input id="deliveryCity" type="text"
+        placeholder="Ex. : Cotonou">
+
+      <div id="beninDistrictField">
+        <label for="deliveryDistrict">Quartier</label>
+        <input id="deliveryDistrict" type="text"
+          placeholder="Ex. : Akogbato">
+      </div>
+
+      <div id="internationalAddressField" hidden>
+        <label for="deliveryAddress">Adresse complète</label>
+        <textarea id="deliveryAddress"
+          placeholder="Rue, numéro, repère ou indication utile"
+          rows="2"></textarea>
+      </div>
+    </section>
+
+    <div class="cart-section-title">VOTRE SÉLECTION</div>
+    <div class="cart-items" id="cartItems"></div>
+
+    <button id="clearCart" class="clear-cart">
+      Vider le panier
+    </button>
+
+  </div>
+
+  <div class="drawer-bottom">
+    <div class="cart-total">
+      <span>Sous-total</span>
+      <span id="cartTotal">0 FCFA</span>
+    </div>
+
+    <div class="drawer-fee">
+      <span>Frais de livraison</span>
+      <b id="deliveryFee">À confirmer</b>
+    </div>
+
+    <div class="drawer-grand-total">
+      <span>Total à payer</span>
+      <b id="grandTotal">À confirmer</b>
+    </div>
+
+    <button class="checkout" id="checkout">
+      VÉRIFIER MA DEMANDE
+    </button>
+
+    <p class="drawer-disclaimer">
+      Vitrine de démonstration : aucun paiement ni commande réelle.
+    </p>
+  </div>
+
 </aside>
+
 
 <div class="recap-modal" id="recapModal">
  <div class="recap-card">
