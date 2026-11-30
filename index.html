@@ -4613,7 +4613,36 @@ $("recapModal").onclick=e=>{
   $("recapModal").classList.remove("open");
  }
 };
+$("placeOrder").onclick=()=>{
+  if(currentOrderRecord){
+    alert("Cette demande est déjà enregistrée.");
+    return;
+  }
 
+  const order={
+    reference:"PT-"+Date.now(),
+    date:new Date().toLocaleString("fr-FR"),
+    status:"Demande enregistrée — confirmation en attente",
+    text:currentRecapText
+  };
+
+  try{
+    const orders=getOrderHistory();
+    orders.unshift(order);
+
+    localStorage.setItem(
+      "prints_boutique_orders",
+      JSON.stringify(orders)
+    );
+
+    currentOrderRecord=order;
+    renderOrderHistory();
+
+    alert("Votre demande est enregistrée dans Mes commandes !");
+  }catch(error){
+    alert("Impossible d'enregistrer votre demande sur cet appareil.");
+  }
+};
 $("copyRecap").onclick=async()=>{
  try{
   if(navigator.clipboard && window.isSecureContext){
