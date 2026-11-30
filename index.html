@@ -2446,6 +2446,25 @@ $("shareRecap").onclick=()=>{
 };
 
 
+const mobileMenuToggle=$("mobileMenuToggle");
+const mobileNav=$("mobileNav");
+
+mobileMenuToggle.addEventListener("click",()=>{
+  const isOpen=mobileNav.classList.toggle("is-open");
+
+  mobileMenuToggle.setAttribute(
+    "aria-expanded",
+    String(isOpen)
+  );
+});
+
+mobileNav.querySelectorAll("a").forEach(link=>{
+  link.addEventListener("click",()=>{
+    mobileNav.classList.remove("is-open");
+    mobileMenuToggle.setAttribute("aria-expanded","false");
+  });
+});
+
 restoreCartState();
 
 $("deliveryDestination").addEventListener("input",saveCartState);
