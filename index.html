@@ -1388,7 +1388,10 @@ imageLibrary[11] = ["https://images.pexels.com/photos/18542275/pexels-photo-1854
 // Les photos authentiques seront ajoutées ici
 // après vérification des produits et des fournisseurs.
 
-let activeCategory="Toutes";
+ for (let id = 1; id <= 300; id++) {
+  imageLibrary[id] = [];
+}
+ let activeCategory="Toutes";
 let page=1;
 let cart={};
 let currentGalleryImages=[];
