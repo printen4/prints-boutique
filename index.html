@@ -3823,7 +3823,10 @@ function saveCartState(){
   try{
     localStorage.setItem("prints_boutique_state",JSON.stringify({
       cart,
-      destination:$("deliveryDestination").value,
+      country:$("deliveryCountry").value,
+      city:$("deliveryCity").value,
+      district:$("deliveryDistrict").value,
+      address:$("deliveryAddress").value,
       customerName:$("customerName").value,
       customerPhone:$("customerPhone").value
     }));
@@ -3831,7 +3834,6 @@ function saveCartState(){
     console.warn("Sauvegarde indisponible",error);
   }
 }
-
 
 function restoreCartState(){
   try{
@@ -3852,16 +3854,13 @@ function restoreCartState(){
       }
     }
 
-    if(typeof saved.destination==="string"){
-      $("deliveryDestination").value=saved.destination;
-    }
-       if(typeof saved.customerName==="string"){
-      $("customerName").value=saved.customerName;
-    }
+    $("deliveryCountry").value=saved.country||"Bénin";
+    $("deliveryCity").value=saved.city||"";
+    $("deliveryDistrict").value=saved.district||"";
+    $("deliveryAddress").value=saved.address||"";
+    $("customerName").value=saved.customerName||"";
+    $("customerPhone").value=saved.customerPhone||"";
 
-    if(typeof saved.customerPhone==="string"){
-      $("customerPhone").value=saved.customerPhone;
-    }
   }catch(error){
     cart={};
   }
