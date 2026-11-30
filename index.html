@@ -4668,26 +4668,6 @@ $("shareRecap").onclick=()=>{
   window.open(url,"_blank");
 };
 
-    try{
-      const orders=getOrderHistory();
-      orders.unshift(currentOrderRecord);
-      localStorage.setItem(
-        "prints_boutique_orders",
-        JSON.stringify(orders)
-      );
-      renderOrderHistory();
-    }catch(error){
-      alert("Impossible d'enregistrer cette demande sur cet appareil.");
-      return;
-    }
-  }
-
-  const url="https://wa.me/2290157218653?text="+
-    encodeURIComponent(currentRecapText);
-
-  window.open(url,"_blank");
-};
-
 
 const mobileMenuToggle=$("mobileMenuToggle");
 const mobileNav=$("mobileNav");
