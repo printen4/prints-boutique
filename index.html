@@ -2320,6 +2320,66 @@ input:focus-visible,select:focus-visible{
  .brand-word{font-size:27px}
  .brand-word small{font-size:6px;letter-spacing:1px}
 }
+/* HISTORIQUE DES COMMANDES - PRINT'S */
+.history-modal{
+  position:fixed;
+  inset:0;
+  z-index:110;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  background:rgba(9,17,32,.82);
+  backdrop-filter:blur(7px);
+}
+
+.history-modal.open{
+  display:flex;
+}
+
+.history-card{
+  width:100%;
+  max-width:520px;
+  max-height:85vh;
+  overflow:auto;
+  background:#fbfaf6;
+  color:#18243a;
+  border:1px solid #b58a45;
+  border-radius:8px;
+  box-shadow:0 25px 80px rgba(0,0,0,.4);
+}
+
+.history-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:20px;
+  background:#101b33;
+  color:#fff;
+  border-bottom:3px solid #b58a45;
+}
+
+.history-head h2{
+  margin:0;
+  font-family:Georgia,serif;
+  font-size:22px;
+}
+
+.history-head button{
+  padding:9px 13px;
+  color:#101b33;
+  background:#d6b15e;
+  border:0;
+  border-radius:4px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+#orderHistoryList{
+  padding:20px;
+  line-height:1.6;
+}
 </style>
 </head>
 <body>
