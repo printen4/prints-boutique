@@ -1358,38 +1358,24 @@ const imageLibrary={
   299: ["PHOTO_299_1", "PHOTO_299_2", "PHOTO_299_3"],
   300: ["PHOTO_300_1", "PHOTO_300_2", "PHOTO_300_3"]
    };
-for (let id = 5; id <= 50; id++) {
-  imageLibrary[id] = [`images/produits/${id}.png`];
+// CORRECTION DE LA BIBLIOTHÈQUE DES PHOTOS
+// Conserver les véritables URL déjà renseignées.
+// Écarter les anciens espaces réservés et les images illustratives.
+
+for (let id = 5; id <= 11; id++) {
+  imageLibrary[id] = [];
 }
 
-// Photos illustratives — produits 12 à 21
-imageLibrary[12] = [];
-imageLibrary[13] = [];
-imageLibrary[14] = [];
-imageLibrary[15] = [];
-imageLibrary[16] = [];
-imageLibrary[17] = [];
-imageLibrary[18] = [];
-imageLibrary[19] = [];
-imageLibrary[20] = [];
-imageLibrary[21] = []; 
-  
+for (let id = 1; id <= 300; id++) {
+  const photos = Array.isArray(imageLibrary[id])
+    ? imageLibrary[id]
+    : [];
 
-// Photos illustratives Pexels
-imageLibrary[5] = ["https://images.pexels.com/photos/3921633/pexels-photo-3921633.jpeg?auto=compress&dpr=1&h=750&w=1260"];
-imageLibrary[6] = ["https://images.pexels.com/photos/28042836/pexels-photo-28042836/free-photo-of-lightning-cable.jpeg?auto=compress&dpr=1&h=750&w=1260"];
-imageLibrary[7] = ["https://images.pexels.com/photos/4219862/pexels-photo-4219862.jpeg?auto=compress&dpr=1&h=750&w=1260"];
-imageLibrary[8] = ["https://images.pexels.com/photos/4097206/pexels-photo-4097206.jpeg?auto=compress&dpr=1&h=750&w=1260"];
-imageLibrary[9] = ["https://images.pexels.com/photos/3921630/pexels-photo-3921630.jpeg?auto=compress&dpr=1&h=750&w=1260"];
-imageLibrary[10] = ["https://images.pexels.com/photos/31285529/pexels-photo-31285529/free-photo-of-minimalist-hanging-wired-earbuds-against-dark-background.jpeg?auto=compress&dpr=1&h=750&w=1260"];
-imageLibrary[11] = ["https://images.pexels.com/photos/18542275/pexels-photo-18542275/free-photo-of-earphones-on-black-background.jpeg?auto=compress&dpr=1&h=750&w=1260"];
-
-
-// Les photos authentiques seront ajoutées ici
-// après vérification des produits et des fournisseurs.
-
- for (let id = 1; id <= 300; id++) {
-  imageLibrary[id] = [];
+  imageLibrary[id] = photos.filter(src =>
+    typeof src === "string" &&
+    /^https?:\/\//i.test(src) &&
+    !/^PHOTO_/i.test(src)
+  );
 }
  let activeCategory="Toutes";
 let page=1;
