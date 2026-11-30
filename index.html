@@ -4234,14 +4234,35 @@ $("next").onclick=()=>{
 let currentRecapText = "";
 
 
+const deliveryCities={
+ BJ:["Cotonou","Abomey-Calavi","Porto-Novo","Parakou","Djougou","Bohicon","Abomey","Ouidah","Lokossa","Natitingou","Kandi","Malanville","Savalou","Savè","Comè","Allada","Pobè","Kétou","Dassa-Zoumè","Aplahoué"],
+ TG:["Lomé","Sokodé","Kara","Kpalimé","Atakpamé","Tsévié","Aného","Dapaong","Mango","Bassar"],
+ NE:["Niamey","Maradi","Zinder","Tahoua","Agadez","Dosso","Diffa","Tillabéri","Arlit"],
+ NG:["Lagos","Abuja","Kano","Ibadan","Port Harcourt","Benin City","Enugu","Kaduna","Jos","Ilorin"],
+ GH:["Accra","Kumasi","Tamale","Takoradi","Cape Coast","Tema","Koforidua","Ho"],
+ CI:["Abidjan","Bouaké","Yamoussoukro","San-Pédro","Daloa","Korhogo","Man","Gagnoa"],
+ BF:["Ouagadougou","Bobo-Dioulasso","Koudougou","Banfora","Ouahigouya","Kaya"],
+ SN:["Dakar","Thiès","Saint-Louis","Touba","Kaolack","Ziguinchor","Mbour"],
+ ML:["Bamako","Sikasso","Ségou","Mopti","Kayes","Gao","Tombouctou"],
+ CM:["Douala","Yaoundé","Garoua","Bamenda","Bafoussam","Maroua","Kribi"],
+ FR:["Paris","Marseille","Lyon","Toulouse","Nice","Nantes","Bordeaux","Lille","Strasbourg","Montpellier","Rennes"],
+ BE:["Bruxelles","Anvers","Gand","Charleroi","Liège","Bruges","Namur","Mons"],
+ CA:["Toronto","Montréal","Vancouver","Ottawa","Québec","Calgary","Edmonton","Winnipeg"]
+};
+
 function updateDeliveryFields(){
- const country=$("deliveryCountry").value.trim()
-  .toLowerCase()
-  .normalize("NFD")
-  .replace(/[\u0300-\u036f]/g,"");
+ const country=$("deliveryCountry").value;
+ const isBenin=country==="BJ";
+ const cities=deliveryCities[country]||[];
+ const citySelect=$("deliveryCity");
 
- const isBenin=country==="benin";
+ citySelect.innerHTML=
+  '<option value="">Choisir une ville / commune</option>'+
+  cities.map(city=>`<option value="${city}">${city}</option>`).join("")+
+  '<option value="__other__">Autre ville / commune…</option>';
 
+ $("deliveryCityOther").hidden=true;
+ $("otherCountryField").hidden=country!=="OTHER";
  $("beninDistrictField").hidden=!isBenin;
  $("internationalAddressField").hidden=isBenin;
 }
