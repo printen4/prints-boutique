@@ -514,7 +514,50 @@ select:focus-visible {
     padding: 12px;
   }
 }
- 
+ .mobile-menu-btn{
+  display:none;
+  padding:9px 13px;
+  border:1px solid var(--line);
+  background:white;
+  color:var(--navy);
+  font-weight:bold;
+  cursor:pointer;
+  border-radius:4px;
+}
+
+@media(max-width:900px){
+  .mobile-menu-btn{
+    display:block;
+    margin-left:auto;
+  }
+
+  .nav{
+    position:relative;
+  }
+
+  .navlinks{
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    right:0;
+    z-index:100;
+    padding:16px;
+    background:white;
+    border-top:1px solid var(--line);
+    box-shadow:0 8px 18px rgba(0,0,0,.08);
+    flex-direction:column;
+    gap:16px;
+  }
+
+  .navlinks.is-open{
+    display:flex;
+  }
+
+  .cartbtn{
+    margin-left:8px;
+  }
+}
 </style>
 </head>
 <body>
