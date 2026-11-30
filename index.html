@@ -4594,7 +4594,7 @@ const isBenin=countryCode==="BJ";
  `Total définitif : À confirmer\n\n`+
  `Disponibilité et livraison à confirmer. `+
  `Ceci n'est pas une commande confirmée.`;
-
+currentOrderRecord=null;
  $("recapModal").classList.add("open");
 };
 
@@ -4628,9 +4628,32 @@ $("copyRecap").onclick=async()=>{
 };
 
 $("shareRecap").onclick=()=>{
- const url="https://wa.me/?text="+
-  encodeURIComponent(currentRecapText);
- window.open(url,"_blank");
+  if(!currentOrderRecord){
+    currentOrderRecord={
+      reference:"PT-"+Date.now(),
+      date:new Date().toLocaleString("fr-FR"),
+      status:"Demande préparée — envoi à confirmer",
+      text:currentRecapText
+    };
+
+    try{
+      const orders=getOrderHistory();
+      orders.unshift(currentOrderRecord);
+      localStorage.setItem(
+        "prints_boutique_orders",
+        JSON.stringify(orders)
+      );
+      renderOrderHistory();
+    }catch(error){
+      alert("Impossible d'enregistrer cette demande sur cet appareil.");
+      return;
+    }
+  }
+
+  const url="https://wa.me/2290157218653?text="+
+    encodeURIComponent(currentRecapText);
+
+  window.open(url,"_blank");
 };
 
 
