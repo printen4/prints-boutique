@@ -1878,16 +1878,20 @@ const $=id=>document.getElementById(id);
 
 const money=n=>new Intl.NumberFormat("fr-FR").format(n)+" FCFA";
 // SAUVEGARDE DU PANIER ET DE LA DESTINATION
+
 function saveCartState(){
   try{
     localStorage.setItem("prints_boutique_state",JSON.stringify({
       cart,
-      destination:$("deliveryDestination").value
+      destination:$("deliveryDestination").value,
+      customerName:$("customerName").value,
+      customerPhone:$("customerPhone").value
     }));
   }catch(error){
     console.warn("Sauvegarde indisponible",error);
   }
 }
+
 
 function restoreCartState(){
   try{
@@ -1910,6 +1914,13 @@ function restoreCartState(){
 
     if(typeof saved.destination==="string"){
       $("deliveryDestination").value=saved.destination;
+    }
+       if(typeof saved.customerName==="string"){
+      $("customerName").value=saved.customerName;
+    }
+
+    if(typeof saved.customerPhone==="string"){
+      $("customerPhone").value=saved.customerPhone;
     }
   }catch(error){
     cart={};
@@ -2391,7 +2402,9 @@ $("shareRecap").onclick=()=>{
 restoreCartState();
 
 $("deliveryDestination").addEventListener("input",saveCartState);
-renderChips();
+$("customerName").addEventListener("input",saveCartState);
+$("customerPhone").addEventListener("input",saveCartState);
+ renderChips();
 renderProducts();
 renderCart();
 
