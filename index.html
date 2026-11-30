@@ -4695,12 +4695,46 @@ $("placeOrder").onclick=()=>{
     return;
   }
 
+  const selectedPayment=document.querySelector(
+    'input[name="paymentMethod"]:checked'
+  );
+
+  if(!selectedPayment){
+    alert("Veuillez choisir un mode de paiement.");
+    return;
+  }
+
+  const paymentMethod=selectedPayment.value;
+
+  const orderText=currentRecapText+
+    "\nMode de paiement choisi : "+paymentMethod+
+    "\nStatut : Paiement non effectué — démonstration.";
+
   const order={
     reference:"PT-"+Date.now(),
     date:new Date().toLocaleString("fr-FR"),
-    status:"Demande enregistrée — confirmation en attente",
-    text:currentRecapText
+    status:"En attente — paiement non effectué (démo)",
+    text:orderText
   };
+
+  try{
+    const orders=getOrderHistory();
+    orders.unshift(order);
+
+    localStorage.setItem(
+      "prints_boutique_orders",
+      JSON.stringify(orders)
+    );
+
+    currentRecapText=orderText;
+    currentOrderRecord=order;
+    renderOrderHistory();
+
+    alert("Votre demande est enregistrée dans Mes commandes. Aucun paiement n'a été effectué.");
+  }catch(error){
+    alert("Impossible d'enregistrer votre demande sur cet appareil.");
+  }
+};
 
   try{
     const orders=getOrderHistory();
