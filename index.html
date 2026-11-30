@@ -4441,12 +4441,18 @@ restoreCartState();
 
 updateDeliveryFields();
 
-$("deliveryCountry").addEventListener("input",()=>{
+$("deliveryCountry").addEventListener("change",()=>{
  updateDeliveryFields();
  saveCartState();
 });
 
-$("deliveryCity").addEventListener("input",saveCartState);
+$("deliveryCity").addEventListener("change",()=>{
+ $("deliveryCityOther").hidden=$("deliveryCity").value!=="__other__";
+ saveCartState();
+});
+
+$("deliveryCityOther").addEventListener("input",saveCartState);
+$("deliveryCountryOther").addEventListener("input",saveCartState);
 $("deliveryDistrict").addEventListener("input",saveCartState);
 $("deliveryAddress").addEventListener("input",saveCartState);
 $("customerName").addEventListener("input",saveCartState);
