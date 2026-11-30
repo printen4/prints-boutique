@@ -1473,14 +1473,14 @@ function renderProducts(){
     <span class="tag">${photos.length?"Galerie photos":"Photos à vérifier"}</span>
 
     ${firstPhoto
-      ?`<img src="${firstPhoto}" alt="${p.name}" loading="lazy"
-         onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <div class="placeholder" style="display:none">
-         <span class="camera">▧</span>
-         <small>PHOTO INDISPONIBLE</small>
-        </div>`
-      :productIllustration(p)
-    }
+  ?`<img src="${firstPhoto}" alt="${p.name}" loading="lazy"
+     onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+    ${productIllustration(p).replace(
+      'class="product-art"',
+      'class="product-art" style="display:none"'
+    )}`
+  :productIllustration(p)
+}
 
     <button class="gallery-open" data-gallery="${p.id}">
      ${photos.length?"Voir les photos":"Voir la galerie"}
