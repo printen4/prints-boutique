@@ -4736,23 +4736,7 @@ $("placeOrder").onclick=()=>{
   }
 };
 
-  try{
-    const orders=getOrderHistory();
-    orders.unshift(order);
-
-    localStorage.setItem(
-      "prints_boutique_orders",
-      JSON.stringify(orders)
-    );
-
-    currentOrderRecord=order;
-    renderOrderHistory();
-
-    alert("Votre demande est enregistrée dans Mes commandes !");
-  }catch(error){
-    alert("Impossible d'enregistrer votre demande sur cet appareil.");
-  }
-};
+  
 $("copyRecap").onclick=async()=>{
  try{
   if(navigator.clipboard && window.isSecureContext){
