@@ -1363,7 +1363,46 @@ function renderChips(){
   };
  });
 }
+function productIllustration(p) {
+  const name = p.name.toLowerCase();
 
+  const products = [
+    [/support|trépied|pied téléphone/, "📱"],
+    [/câble|connecteur/, "🔌"],
+    [/chargeur|adaptateur/, "🔋"],
+    [/écouteur|audio/, "🎧"],
+    [/batterie externe/, "🔋"],
+    [/protection|étui|housse|pochette/, "📱"],
+    [/écran|nettoyage/, "✨"],
+    [/lampe|lumière/, "💡"],
+    [/carte mémoire|clé usb|lecteur/, "💾"],
+    [/hub usb/, "🔗"],
+    [/ventilateur/, "🌀"],
+    [/clavier/, "⌨️"],
+    [/souris/, "🖱️"],
+    [/ordinateur|webcam/, "💻"],
+    [/haut-parleur/, "🔊"],
+    [/micro/, "🎙️"],
+    [/cahier|carnet|bloc-notes|agenda/, "📓"],
+    [/stylo|crayon|porte-mines/, "✏️"],
+    [/gomme|taille-crayon/, "📝"],
+    [/règle|équerre|rapporteur|compas/, "📐"],
+    [/trousse/, "🖊️"],
+    [/bureau|organiseur|documents/, "🗂️"]
+  ];
+
+  const match = products.find(([pattern]) => pattern.test(name));
+  const emoji = match ? match[1] : "📦";
+
+  return `
+    <div class="product-art">
+      <div class="art-glow"></div>
+      <div class="art-icon">${emoji}</div>
+      <div class="art-name">${p.name}</div>
+      <div class="art-label">PrinT’s Boutique</div>
+    </div>
+  `;
+}
 function renderProducts(){
  let list=filtered();
 
