@@ -1031,6 +1031,66 @@ input:focus-visible,select:focus-visible{
   .premium-service:last-child{border-bottom:1px solid #e7dfd2}
   .premium-service span{margin-bottom:9px}
 }
+
+/* ===== PRINT'S — CARTES SERVICES PREMIUM ===== */
+.premium-services{
+  max-width:1264px;
+  margin:0 auto 62px;
+  padding:0 28px;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:0;
+}
+.premium-service{
+  padding:25px 21px;
+  background:#fffdf9;
+  border:1px solid #e7dfd2;
+  border-right:0;
+  transition:background .25s,transform .25s;
+}
+.premium-service:last-child{border-right:1px solid #e7dfd2}
+.premium-service:hover{
+  background:#f5efe5;
+  transform:translateY(-3px);
+}
+.premium-service span{
+  display:block;
+  margin-bottom:19px;
+  color:#b39466;
+  font:italic 17px Georgia,serif;
+}
+.premium-service h3{
+  margin:0 0 10px;
+  color:#29251f;
+  font:400 18px/1.35 Georgia,serif;
+}
+.premium-service p{
+  margin:0;
+  color:#81796e;
+  font-size:11px;
+  line-height:1.8;
+}
+@media(max-width:900px){
+  .premium-services{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .premium-service:nth-child(2){border-right:1px solid #e7dfd2}
+  .premium-service:nth-child(3),
+  .premium-service:nth-child(4){border-top:0}
+}
+@media(max-width:520px){
+  .premium-services{
+    padding:0 15px;
+    grid-template-columns:1fr;
+    margin-bottom:42px;
+  }
+  .premium-service{
+    border-right:1px solid #e7dfd2;
+    border-bottom:0;
+    padding:19px;
+  }
+  .premium-service:last-child{border-bottom:1px solid #e7dfd2}
+  .premium-service span{margin-bottom:9px}
+}
+
 </style>
 </head>
 <body>
