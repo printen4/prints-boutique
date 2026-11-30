@@ -4269,19 +4269,22 @@ function updateDeliveryFields(){
 }
 
 $("checkout").onclick=()=>{
- const entries=Object.entries(cart);
- const country=$("deliveryCountry").value.trim();
- const city=$("deliveryCity").value.trim();
- const district=$("deliveryDistrict").value.trim();
- const address=$("deliveryAddress").value.trim();
- const customerName=$("customerName").value.trim();
- const customerPhone=$("customerPhone").value.trim();
+ const countryCode=$("deliveryCountry").value;
+const country=countryCode==="OTHER"
+ ?$("deliveryCountryOther").value.trim()
+ :$("deliveryCountry").selectedOptions[0].textContent.replace(/^\S+\s+/,"").trim();
 
- const normalizedCountry=country.toLowerCase()
-  .normalize("NFD")
-  .replace(/[\u0300-\u036f]/g,"");
+const cityChoice=$("deliveryCity").value;
+const city=(cityChoice==="__other__"
+ ?$("deliveryCityOther").value
+ :cityChoice).trim();
 
- const isBenin=normalizedCountry==="benin";
+const district=$("deliveryDistrict").value.trim();
+const address=$("deliveryAddress").value.trim();
+const customerName=$("customerName").value.trim();
+const customerPhone=$("customerPhone").value.trim();
+
+const isBenin=countryCode==="BJ";
 
  if(!entries.length){
   alert("Votre panier est vide.");
