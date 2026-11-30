@@ -3830,50 +3830,64 @@ const money=n=>new Intl.NumberFormat("fr-FR").format(n)+" FCFA";
 // SAUVEGARDE DU PANIER ET DE LA DESTINATION
 
 function saveCartState(){
-  try{
-    localStorage.setItem("prints_boutique_state",JSON.stringify({
-      cart,
-      country:$("deliveryCountry").value,
-      city:$("deliveryCity").value,
-      district:$("deliveryDistrict").value,
-      address:$("deliveryAddress").value,
-      customerName:$("customerName").value,
-      customerPhone:$("customerPhone").value
-    }));
-  }catch(error){
-    console.warn("Sauvegarde indisponible",error);
-  }
+ try{
+  localStorage.setItem("prints_boutique_state",JSON.stringify({
+   cart,
+   country:$("deliveryCountry").value,
+   countryOther:$("deliveryCountryOther").value,
+   cityChoice:$("deliveryCity").value,
+   cityOther:$("deliveryCityOther").value,
+   district:$("deliveryDistrict").value,
+   address:$("deliveryAddress").value,
+   customerName:$("customerName").value,
+   customerPhone:$("customerPhone").value
+  }));
+ }catch(error){
+  console.warn("Sauvegarde indisponible",error);
+ }
 }
 
 function restoreCartState(){
-  try{
-    const saved=JSON.parse(
-      localStorage.getItem("prints_boutique_state")||"{}"
-    );
+ try{
+  const saved=JSON.parse(
+   localStorage.getItem("prints_boutique_state")||"{}"
+  );
 
-    if(saved.cart && typeof saved.cart==="object"){
-      cart={};
-
-      for(const [id,qty] of Object.entries(saved.cart)){
-        const product=productsData.find(p=>p.id===Number(id));
-        const quantity=Math.floor(Number(qty));
-
-        if(product && quantity>0 && quantity<1000){
-          cart[id]=quantity;
-        }
-      }
+  if(saved.cart && typeof saved.cart==="object"){
+   cart={};
+   for(const [id,qty] of Object.entries(saved.cart)){
+    const product=productsData.find(p=>p.id===Number(id));
+    const quantity=Math.floor(Number(qty));
+    if(product && quantity>0 && quantity<1000){
+     cart[id]=quantity;
     }
-
-    $("deliveryCountry").value=saved.country||"Bénin";
-    $("deliveryCity").value=saved.city||"";
-    $("deliveryDistrict").value=saved.district||"";
-    $("deliveryAddress").value=saved.address||"";
-    $("customerName").value=saved.customerName||"";
-    $("customerPhone").value=saved.customerPhone||"";
-
-  }catch(error){
-    cart={};
+   }
   }
+
+  const country=saved.country==="Bénin"?"BJ":saved.country;
+  $("deliveryCountry").value=country||"BJ";
+  $("deliveryCountryOther").value=saved.countryOther||"";
+
+  updateDeliveryFields();
+
+  $("deliveryCity").value=saved.cityChoice||"";
+  $("deliveryCityOther").value=saved.cityOther||"";
+  $("deliveryCityOther").hidden=$("deliveryCity").value!=="__other__";
+
+  if(!saved.cityChoice && saved.city){
+   $("deliveryCityOther").value=saved.city;
+   $("deliveryCity").value="__other__";
+   $("deliveryCityOther").hidden=false;
+  }
+
+  $("deliveryDistrict").value=saved.district||"";
+  $("deliveryAddress").value=saved.address||"";
+  $("customerName").value=saved.customerName||"";
+  $("customerPhone").value=saved.customerPhone||"";
+
+ }catch(error){
+  cart={};
+ }
 }
 function filtered(){
  let q=$("search").value.trim().toLowerCase();
@@ -4439,7 +4453,7 @@ mobileNav.querySelectorAll("a").forEach(link=>{
 
 restoreCartState();
 
-updateDeliveryFields();
+
 
 $("deliveryCountry").addEventListener("change",()=>{
  updateDeliveryFields();
