@@ -4662,13 +4662,11 @@ $("copyRecap").onclick=async()=>{
 };
 
 $("shareRecap").onclick=()=>{
-  if(!currentOrderRecord){
-    currentOrderRecord={
-      reference:"PT-"+Date.now(),
-      date:new Date().toLocaleString("fr-FR"),
-      status:"Demande préparée — envoi à confirmer",
-      text:currentRecapText
-    };
+  const url="https://wa.me/2290157218653?text="+
+    encodeURIComponent(currentRecapText);
+
+  window.open(url,"_blank");
+};
 
     try{
       const orders=getOrderHistory();
