@@ -2259,7 +2259,68 @@ input:focus-visible,select:focus-visible{
     padding:13px;
   }
 }
+/* SIGNATURE VISUELLE OFFICIELLE PRINT'S */
+.brand-signature{
+ display:inline-flex;
+ align-items:center;
+ gap:10px;
+ flex-shrink:0;
+ color:#17233a;
+ text-decoration:none;
+ letter-spacing:0;
+}
 
+.brand-emblem{
+ width:46px;
+ height:46px;
+ display:grid;
+ place-items:center;
+ color:#b58d4c;
+ border:1px solid rgba(181,141,76,.75);
+ border-radius:50%;
+ background:radial-gradient(circle,#fffdf7 0,#f2eadb 72%,#e7d8bb 100%);
+ box-shadow:0 3px 12px rgba(33,27,17,.12),inset 0 0 0 3px rgba(255,255,255,.8);
+}
+
+.brand-emblem svg{
+ width:31px;
+ height:31px;
+ display:block;
+}
+
+.brand-word{
+ display:flex;
+ flex-direction:column;
+ gap:3px;
+ color:#20283a;
+ font-family:Georgia,"Times New Roman",serif;
+ font-size:29px;
+ font-weight:700;
+ line-height:.95;
+ letter-spacing:-1.3px;
+}
+
+.brand-word>span{
+ display:inline;
+ color:#b58d4c;
+}
+
+.brand-word small{
+ color:#8b7653;
+ font-family:Arial,Helvetica,sans-serif;
+ font-size:7px;
+ font-weight:800;
+ letter-spacing:1.35px;
+ line-height:1.4;
+ white-space:nowrap;
+}
+
+@media(max-width:480px){
+ .brand-emblem{width:40px;height:40px}
+ .brand-emblem svg{width:27px;height:27px}
+ .brand-word{font-size:25px}
+ .brand-word small{font-size:6px;letter-spacing:1px}
+}
 </style>
 </head>
 <body>
