@@ -1809,6 +1809,262 @@ input:focus-visible,select:focus-visible{
     gap:28px;
   }
 }
+/* ===== PRINT'S — DÉCORATIONS PREMIUM ===== */
+
+.premium-footer{
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 15% 15%,rgba(214,177,94,.12),transparent 35%),
+    radial-gradient(ellipse at 90% 85%,rgba(214,177,94,.09),transparent 35%),
+    linear-gradient(135deg,#0a1428,#172744 65%,#0b1529);
+}
+
+.premium-footer::before,
+.premium-footer::after{
+  content:"";
+  position:absolute;
+  width:240px;
+  height:240px;
+  border:1px solid rgba(214,177,94,.13);
+  border-radius:50%;
+  pointer-events:none;
+}
+
+.premium-footer::before{
+  top:-150px;
+  right:-70px;
+  box-shadow:0 0 0 18px rgba(214,177,94,.025),
+             0 0 0 38px rgba(214,177,94,.02);
+}
+
+.premium-footer::after{
+  bottom:-180px;
+  left:-100px;
+  box-shadow:0 0 0 18px rgba(214,177,94,.025),
+             0 0 0 38px rgba(214,177,94,.02);
+}
+
+.footer-ornament{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  padding:35px 25px 0;
+  color:#e2c27b;
+}
+
+.footer-ornament span{
+  width:min(150px,25vw);
+  height:1px;
+  background:linear-gradient(90deg,transparent,#c7a45f);
+}
+
+.footer-ornament span:last-child{
+  transform:rotate(180deg);
+}
+
+.footer-ornament b{
+  font-size:20px;
+  font-weight:400;
+}
+
+.footer-emblem{
+  width:65px;
+  height:65px;
+  margin-bottom:17px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid #c7a45f;
+  border-radius:50%;
+  color:#e7c982;
+  font:24px Georgia,serif;
+  letter-spacing:-3px;
+  box-shadow:0 0 0 5px rgba(199,164,95,.08),
+             inset 0 0 20px rgba(199,164,95,.08);
+}
+
+.footer-emblem i{
+  font-size:15px;
+  margin:0 2px;
+}
+
+.footer-brand{
+  font-size:43px;
+  letter-spacing:-2px;
+}
+
+.footer-slogan{
+  font-size:9px;
+  letter-spacing:2.5px;
+  margin-top:8px;
+}
+
+.footer-brand-block p{
+  max-width:300px;
+  color:#c4c8d0;
+  line-height:1.9;
+  font-size:12px;
+  margin-top:20px;
+}
+
+.footer-whatsapp{
+  display:inline-flex;
+  align-items:center;
+  gap:13px;
+  padding:14px 18px;
+  border:1px solid #e5c77e;
+  background:linear-gradient(135deg,#e4c77f,#b28c49);
+  color:#101b33;
+  font-size:10px;
+  letter-spacing:1px;
+  transition:.25s ease;
+}
+
+.footer-whatsapp:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 24px rgba(214,177,94,.22);
+}
+
+.footer-links-block h3,
+.footer-social-block h3,
+.footer-info-block h3{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#e4c77f;
+  font-size:10px;
+  letter-spacing:2px;
+  margin:8px 0 22px;
+}
+
+.footer-links-block h3 span,
+.footer-social-block h3 span,
+.footer-info-block h3 span{
+  color:#a88b55;
+  font-family:Georgia,serif;
+  font-size:15px;
+}
+
+.footer-links-block a{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  width:100%;
+  max-width:190px;
+  padding:10px 0;
+  border-bottom:1px solid rgba(255,255,255,.09);
+  color:#e9e5dc;
+  font-size:12px;
+  text-decoration:none;
+  transition:.2s ease;
+}
+
+.footer-links-block a span{
+  color:#d6b15e;
+}
+
+.footer-links-block a:hover{
+  color:#e4c77f;
+  padding-left:5px;
+}
+
+.footer-social-block{
+  gap:9px;
+}
+
+.footer-social-block a{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  max-width:220px;
+  padding:7px 9px;
+  border:1px solid rgba(214,177,94,.16);
+  border-radius:5px;
+  color:#eee9df;
+  font-size:11px;
+  text-decoration:none;
+  transition:.25s ease;
+}
+
+.footer-social-block a:hover{
+  background:rgba(214,177,94,.10);
+  border-color:#c7a45f;
+  transform:translateX(4px);
+}
+
+.social-icon{
+  width:29px;
+  height:29px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  color:#e3c477;
+  border:1px solid rgba(214,177,94,.45);
+  border-radius:50%;
+}
+
+.social-icon svg{
+  width:15px;
+  height:15px;
+}
+
+.footer-social-block small{
+  margin-left:auto;
+  color:#aeb5c2;
+  font-size:9px;
+}
+
+.footer-info-block p{
+  max-width:230px;
+  color:#c4c8d0;
+  font-size:11px;
+  line-height:1.8;
+  padding-bottom:10px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.footer-bottom{
+  position:relative;
+  z-index:1;
+  border-top:1px solid rgba(214,177,94,.28);
+  color:#b9b9bd;
+}
+
+.footer-bottom span:last-child{
+  color:#dfc17a;
+  letter-spacing:2px;
+}
+
+@media(max-width:760px){
+  .footer-ornament{
+    padding-top:25px;
+  }
+
+  .footer-emblem{
+    width:58px;
+    height:58px;
+  }
+
+  .footer-brand{
+    font-size:38px;
+  }
+
+  .footer-social-block a{
+    max-width:100%;
+  }
+
+  .footer-links-block a{
+    max-width:100%;
+  }
+
+  .footer-info-block p{
+    max-width:100%;
+  }
+}
 </style>
 </head>
 <body>
@@ -1936,44 +2192,110 @@ input:focus-visible,select:focus-visible{
 </section>
 
 <footer class="premium-footer">
+  <div class="footer-ornament">
+    <span></span>
+    <b>✦</b>
+    <span></span>
+  </div>
+
   <div class="premium-footer-inner">
 
     <div class="footer-brand-block">
+      <div class="footer-emblem">
+        <span>P</span><i>’</i><span>S</span>
+      </div>
+
       <div class="footer-brand">PrinT<span>’s</span></div>
-      <div class="footer-slogan">Le bon produit, au bon endroit.</div>
-      <p>Une sélection pensée pour le quotidien. Un univers élégant, pratique et accessible.</p>
-      <a class="footer-whatsapp" href="https://wa.me/2290157218653" target="_blank" rel="noopener">
-        CONTACTER PRIN’T’S SUR WHATSAPP ↗
+      <div class="footer-slogan">LE BON PRODUIT, AU BON ENDROIT.</div>
+
+      <p>
+        Une sélection pensée pour le quotidien.
+        Un univers élégant, pratique et accessible.
+      </p>
+
+      <a class="footer-whatsapp"
+         href="https://wa.me/2290157218653"
+         target="_blank" rel="noopener">
+        <span>✦</span> CONTACTER PRIN’T’S
+        <span>↗</span>
       </a>
     </div>
 
     <div class="footer-links-block">
-      <h3>EXPLORER</h3>
-      <a href="#catalogue">Notre catalogue</a>
-      <a href="#apropos">Notre univers</a>
-      <a href="#">Retour en haut ↑</a>
+      <h3><span>01</span> EXPLORER</h3>
+      <a href="#catalogue">Notre catalogue <span>↗</span></a>
+      <a href="#apropos">Notre univers <span>↗</span></a>
+      <a href="#">Retour en haut <span>↑</span></a>
     </div>
 
     <div class="footer-social-block">
-      <h3>RETROUVEZ-NOUS</h3>
-      <a href="https://www.tiktok.com/@prints001" target="_blank" rel="noopener">TikTok · @prints001 ↗</a>
-      <a href="https://www.instagram.com/prints001/" target="_blank" rel="noopener">Instagram · @prints001 ↗</a>
-      <a href="https://www.facebook.com/prints001" target="_blank" rel="noopener">Facebook · prints001 ↗</a>
-      <a href="https://www.youtube.com/@prints001" target="_blank" rel="noopener">YouTube · @prints001 ↗</a>
-      <a href="https://wa.me/2290157218653" target="_blank" rel="noopener">WhatsApp · Nous écrire ↗</a>
+      <h3><span>02</span> NOS RÉSEAUX</h3>
+
+      <a href="https://www.tiktok.com/@prints001"
+         target="_blank" rel="noopener">
+        <span class="social-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M19.6 7.1a5.3 5.3 0 0 1-3.2-1.1v7.1a6.1 6.1 0 1 1-5.3-6.1v3.2a3 3 0 1 0 2.1 2.9V2.5h3.2a5.3 5.3 0 0 0 3.2 3.1z"/>
+          </svg>
+        </span>
+        <span>TikTok</span><small>@prints001</small>
+      </a>
+
+      <a href="https://www.instagram.com/prints001/"
+         target="_blank" rel="noopener">
+        <span class="social-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="17.5" cy="6.8" r="1.2" fill="currentColor"/>
+          </svg>
+        </span>
+        <span>Instagram</span><small>@prints001</small>
+      </a>
+
+      <a href="https://www.facebook.com/prints001"
+         target="_blank" rel="noopener">
+        <span class="social-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8z"/>
+          </svg>
+        </span>
+        <span>Facebook</span><small>prints001</small>
+      </a>
+
+      <a href="https://www.youtube.com/@prints001"
+         target="_blank" rel="noopener">
+        <span class="social-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M23 7.1a3 3 0 0 0-2.1-2.2C19 4.4 12 4.4 12 4.4s-7 0-8.9.5A3 3 0 0 0 1 7.1 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.9 3 3 0 0 0 2.1 2.2c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.2 31 31 0 0 0 .5-4.9 31 31 0 0 0-.5-4.9zM9.7 15.6V8.4l6.2 3.6z"/>
+          </svg>
+        </span>
+        <span>YouTube</span><small>@prints001</small>
+      </a>
+
+      <a href="https://wa.me/2290157218653"
+         target="_blank" rel="noopener">
+        <span class="social-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M12 2a9.8 9.8 0 0 0-8.4 14.8L2.3 22l5.3-1.4A10 10 0 1 0 12 2zm0 17.9a8 8 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8.9-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-1.9-1.2 7.2 7.2 0 0 1-1.3-1.6c-.1-.2 0-.3.1-.4l.4-.5.2-.4c.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.1.9 2.2c.1.2 1.6 2.5 3.9 3.5 2.3 1 2.3.7 2.7.7.4-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.3-.2-.5-.3z"/>
+          </svg>
+        </span>
+        <span>WhatsApp</span><small>Nous écrire</small>
+      </a>
     </div>
 
     <div class="footer-info-block">
-      <h3>INFORMATIONS</h3>
-      <p>Prix et disponibilités à confirmer.</p>
-      <p>Les commandes ne sont pas encore activées sur cette version de démonstration.</p>
+      <h3><span>03</span> INFORMATIONS</h3>
+      <p>✦ Prix et disponibilités à confirmer.</p>
+      <p>✦ Boutique en préparation.</p>
+      <p>✦ Les commandes ne sont pas encore activées sur cette version de démonstration.</p>
     </div>
 
   </div>
 
   <div class="footer-bottom">
     <span>© 2026 PrinT’s — Tous droits réservés.</span>
-    <span>UNE MARQUE. UN UNIVERS. PRIN’T’S.</span>
+    <span>✦ UNE MARQUE. UN UNIVERS. PRIN’T’S. ✦</span>
   </div>
 </footer>
 
