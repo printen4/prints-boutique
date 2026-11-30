@@ -4222,11 +4222,32 @@ $("next").onclick=()=>{
 let currentRecapText = "";
 
 
+function updateDeliveryFields(){
+ const country=$("deliveryCountry").value.trim()
+  .toLowerCase()
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g,"");
+
+ const isBenin=country==="benin";
+
+ $("beninDistrictField").hidden=!isBenin;
+ $("internationalAddressField").hidden=isBenin;
+}
+
 $("checkout").onclick=()=>{
  const entries=Object.entries(cart);
- const destination=$("deliveryDestination").value.trim();
+ const country=$("deliveryCountry").value.trim();
+ const city=$("deliveryCity").value.trim();
+ const district=$("deliveryDistrict").value.trim();
+ const address=$("deliveryAddress").value.trim();
  const customerName=$("customerName").value.trim();
  const customerPhone=$("customerPhone").value.trim();
+
+ const normalizedCountry=country.toLowerCase()
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g,"");
+
+ const isBenin=normalizedCountry==="benin";
 
  if(!entries.length){
   alert("Votre panier est vide.");
@@ -4245,11 +4266,33 @@ $("checkout").onclick=()=>{
   return;
  }
 
- if(!destination){
-  alert("Veuillez indiquer votre commune et votre quartier.");
-  $("deliveryDestination").focus();
+ if(!country){
+  alert("Veuillez choisir votre pays.");
+  $("deliveryCountry").focus();
   return;
  }
+
+ if(!city){
+  alert("Veuillez indiquer votre ville ou commune.");
+  $("deliveryCity").focus();
+  return;
+ }
+
+ if(isBenin && !district){
+  alert("Veuillez indiquer votre quartier.");
+  $("deliveryDistrict").focus();
+  return;
+ }
+
+ if(!isBenin && !address){
+  alert("Veuillez indiquer votre adresse complète.");
+  $("deliveryAddress").focus();
+  return;
+ }
+
+ const destination=isBenin
+  ?`Pays : ${country}\nVille / Commune : ${city}\nQuartier : ${district}`
+  :`Pays : ${country}\nVille : ${city}\nAdresse : ${address}`;
 
  let total=0;
 
@@ -4291,7 +4334,7 @@ $("checkout").onclick=()=>{
  `PrinT’s — DEMANDE DE COMMANDE\n\n`+
  `Client : ${customerName}\n`+
  `Téléphone : ${customerPhone}\n`+
- `Destination : ${destination}\n\n`+
+ `${destination}\n\n`+
  `ARTICLES :\n${details}\n\n`+
  `Sous-total : ${money(total)}\n`+
  `Livraison : À confirmer\n`+
