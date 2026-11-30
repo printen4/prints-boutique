@@ -4354,6 +4354,7 @@ function updateDeliveryFields(){
 }
 
 $("checkout").onclick=()=>{
+  const entries=Object.entries(cart);
  const countryCode=$("deliveryCountry").value;
 const country=countryCode==="OTHER"
  ?$("deliveryCountryOther").value.trim()
