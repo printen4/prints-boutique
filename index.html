@@ -1859,7 +1859,44 @@ let currentGalleryIndex=0;
 const $=id=>document.getElementById(id);
 
 const money=n=>new Intl.NumberFormat("fr-FR").format(n)+" FCFA";
+// SAUVEGARDE DU PANIER ET DE LA DESTINATION
+function saveCartState(){
+  try{
+    localStorage.setItem("prints_boutique_state",JSON.stringify({
+      cart,
+      destination:$("deliveryDestination").value
+    }));
+  }catch(error){
+    console.warn("Sauvegarde indisponible",error);
+  }
+}
 
+function restoreCartState(){
+  try{
+    const saved=JSON.parse(
+      localStorage.getItem("prints_boutique_state")||"{}"
+    );
+
+    if(saved.cart && typeof saved.cart==="object"){
+      cart={};
+
+      for(const [id,qty] of Object.entries(saved.cart)){
+        const product=productsData.find(p=>p.id===Number(id));
+        const quantity=Math.floor(Number(qty));
+
+        if(product && quantity>0 && quantity<1000){
+          cart[id]=quantity;
+        }
+      }
+    }
+
+    if(typeof saved.destination==="string"){
+      $("deliveryDestination").value=saved.destination;
+    }
+  }catch(error){
+    cart={};
+  }
+}
 function filtered(){
  let q=$("search").value.trim().toLowerCase();
 
@@ -2087,6 +2124,7 @@ function addToCart(id){
  cart[id]=(cart[id]||0)+1;
  renderCart();
  openDrawer();
+  saveCartState();
 }
 
 
@@ -2313,7 +2351,9 @@ $("shareRecap").onclick=()=>{
 };
 
 
+restoreCartState();
 
+$("deliveryDestination").addEventListener("input",saveCartState);
 renderChips();
 renderProducts();
 renderCart();
