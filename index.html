@@ -2271,12 +2271,27 @@ $("next").onclick=()=>{
 
 let currentRecapText = "";
 
+
 $("checkout").onclick=()=>{
  const entries=Object.entries(cart);
  const destination=$("deliveryDestination").value.trim();
+ const customerName=$("customerName").value.trim();
+ const customerPhone=$("customerPhone").value.trim();
 
  if(!entries.length){
   alert("Votre panier est vide.");
+  return;
+ }
+
+ if(!customerName){
+  alert("Veuillez saisir votre nom complet.");
+  $("customerName").focus();
+  return;
+ }
+
+ if(!customerPhone){
+  alert("Veuillez saisir votre numéro de téléphone.");
+  $("customerPhone").focus();
   return;
  }
 
@@ -2323,17 +2338,20 @@ $("checkout").onclick=()=>{
  ).join("\n");
 
  currentRecapText=
- `PrinT’s — RÉCAPITULATIF DU PANIER\n\n`+
- `${details}\n\n`+
+ `PrinT’s — DEMANDE DE COMMANDE\n\n`+
+ `Client : ${customerName}\n`+
+ `Téléphone : ${customerPhone}\n`+
+ `Destination : ${destination}\n\n`+
+ `ARTICLES :\n${details}\n\n`+
  `Sous-total : ${money(total)}\n`+
  `Livraison : À confirmer\n`+
- `Total définitif : À confirmer\n`+
- `Destination : ${destination}\n\n`+
+ `Total définitif : À confirmer\n\n`+
  `Disponibilité et livraison à confirmer. `+
  `Ceci n'est pas une commande confirmée.`;
 
  $("recapModal").classList.add("open");
 };
+
 
 $("closeRecap").onclick=()=>{
  $("recapModal").classList.remove("open");
