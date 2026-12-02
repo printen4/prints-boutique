@@ -2434,6 +2434,7 @@ input:focus-visible,select:focus-visible{
   line-height:1.5;
 }
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
@@ -2464,6 +2465,7 @@ input:focus-visible,select:focus-visible{
 <button class="history-btn" id="openOrderHistory" type="button">
   Mes commandes
 </button>
+ <button class="history-btn" id="openAdmin" type="button">Administration</button>
  <button class="cartbtn" id="openCart">Panier <b id="cartCount">0</b></button>
 </div>
 </header>
@@ -2886,6 +2888,38 @@ input:focus-visible,select:focus-visible{
     <div id="orderHistoryList">
       <p>Vos demandes de commande apparaîtront ici.</p>
     </div>
+  </div>
+</div>
+ <div class="history-modal" id="adminModal">
+  <div class="history-card" style="max-width:900px;width:min(900px,94vw);">
+    <div class="history-head">
+      <h2>Administration PrinT’s</h2>
+      <button id="closeAdmin" type="button">Fermer</button>
+    </div>
+
+    <form id="adminLoginForm" style="display:grid;gap:12px;max-width:420px;margin:20px auto;">
+      <p>Connexion réservée à l’administrateur.</p>
+      <label>Adresse e-mail
+        <input id="adminEmail" type="email" autocomplete="username" required>
+      </label>
+      <label>Mot de passe
+        <input id="adminPassword" type="password" autocomplete="current-password" required>
+      </label>
+      <button class="primary" type="submit">Se connecter</button>
+      <p id="adminLoginMessage" role="status"></p>
+    </form>
+
+    <section id="adminDashboard" hidden>
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0;">
+        <strong id="adminOrderCount">Commandes</strong>
+        <div>
+          <button class="history-btn" id="refreshAdminOrders" type="button">Actualiser</button>
+          <button class="history-btn" id="adminSignOut" type="button">Déconnexion</button>
+        </div>
+      </div>
+      <p id="adminOrdersMessage" role="status"></p>
+      <div id="adminOrdersList"></div>
+    </section>
   </div>
 </div>
 <div class="gallery-modal" id="galleryModal">
@@ -4057,6 +4091,143 @@ let currentGalleryIndex=0;
 const $=id=>document.getElementById(id);
 
 const money=n=>new Intl.NumberFormat("fr-FR").format(n)+" FCFA";
+ const supabaseClient=window.supabase.createClient(
+  "https://jpozqqhnzkrsevlnoxsa.supabase.co",
+  "sb_publishable_M4RsXYFTp2r2Va_LWZcweQ_SLA0cSNO"
+);
+
+const adminEscape=value=>String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+
+function showAdminLogin(message=""){
+  $("adminLoginForm").hidden=false;
+  $("adminDashboard").hidden=true;
+  $("adminLoginMessage").textContent=message;
+}
+
+async function loadAdminOrders(){
+  const message=$("adminOrdersMessage");
+  const list=$("adminOrdersList");
+  message.textContent="Chargement des commandes…";
+  list.innerHTML="";
+
+  const {data,error}=await supabaseClient.from("orders")
+    .select("id,order_number,customer_name,customer_phone,country,city,neighborhood,delivery_address,items,total_amount,payment_method,payment_status,order_status,created_at")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    message.textContent="Impossible de charger les commandes.";
+    return;
+  }
+
+  $("adminOrderCount").textContent=data.length+" commande(s) enregistrée(s)";
+  message.textContent=data.length?"":"Aucune commande enregistrée.";
+
+  const statuses=["pending","processing","confirmed","shipped","delivered","cancelled"];
+
+  list.innerHTML=data.map(order=>{
+    const itemText=Array.isArray(order.items)
+      ?order.items.map(item=>adminEscape(typeof item==="string"?item:JSON.stringify(item))).join("<br>")
+      :adminEscape(JSON.stringify(order.items??""));
+
+    const current=statuses.includes(order.order_status)?order.order_status:"pending";
+
+    return `<article style="padding:16px;margin:12px 0;background:#f7f5ef;border:1px solid #e5dfd2;border-radius:12px;">
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+        <strong>${adminEscape(order.order_number||order.id)}</strong>
+        <strong>${adminEscape(money(Number(order.total_amount)||0))}</strong>
+      </div>
+      <p><b>Client :</b> ${adminEscape(order.customer_name)} — ${adminEscape(order.customer_phone)}</p>
+      <p><b>Livraison :</b> ${adminEscape([order.country,order.city,order.neighborhood,order.delivery_address].filter(Boolean).join(", "))}</p>
+      <p><b>Articles :</b><br>${itemText||"Non précisés"}</p>
+      <p><b>Paiement :</b> ${adminEscape(order.payment_method)} — ${adminEscape(order.payment_status)}</p>
+      <label style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <b>Statut :</b>
+        <select class="admin-order-status" data-order-id="${adminEscape(order.id)}">
+          ${statuses.map(s=>`<option value="${s}" ${s===current?"selected":""}>${s}</option>`).join("")}
+        </select>
+        <button class="history-btn admin-save-status" data-order-id="${adminEscape(order.id)}" type="button">Enregistrer</button>
+      </label>
+      <small>${adminEscape(order.created_at?new Date(order.created_at).toLocaleString("fr-FR"):"")}</small>
+    </article>`;
+  }).join("");
+}
+
+$("openAdmin").onclick=async()=>{
+  $("adminModal").classList.add("open");
+  const {data:{session}}=await supabaseClient.auth.getSession();
+
+  if(session){
+    $("adminLoginForm").hidden=true;
+    $("adminDashboard").hidden=false;
+    await loadAdminOrders();
+  }else{
+    showAdminLogin();
+  }
+};
+
+$("closeAdmin").onclick=()=>$("adminModal").classList.remove("open");
+
+$("adminModal").onclick=e=>{
+  if(e.target===$("adminModal"))$("adminModal").classList.remove("open");
+};
+
+$("adminLoginForm").onsubmit=async e=>{
+  e.preventDefault();
+  $("adminLoginMessage").textContent="Connexion…";
+
+  const {error}=await supabaseClient.auth.signInWithPassword({
+    email:$("adminEmail").value.trim(),
+    password:$("adminPassword").value
+  });
+
+  if(error){
+    $("adminLoginMessage").textContent="Connexion refusée. Vérifie les identifiants.";
+    return;
+  }
+
+  $("adminPassword").value="";
+  $("adminLoginForm").hidden=true;
+  $("adminDashboard").hidden=false;
+  await loadAdminOrders();
+};
+
+$("refreshAdminOrders").onclick=loadAdminOrders;
+
+$("adminSignOut").onclick=async()=>{
+  await supabaseClient.auth.signOut();
+  $("adminPassword").value="";
+  showAdminLogin("Déconnexion effectuée.");
+};
+
+$("adminOrdersList").addEventListener("click",async e=>{
+  const button=e.target.closest(".admin-save-status");
+  if(!button)return;
+
+  const id=button.dataset.orderId;
+  const select=Array.from(
+    $("adminOrdersList").querySelectorAll(".admin-order-status")
+  ).find(el=>el.dataset.orderId===id);
+
+  if(!select)return;
+
+  button.disabled=true;
+
+  const {error}=await supabaseClient.from("orders")
+    .update({order_status:select.value})
+    .eq("id",id);
+
+  button.disabled=false;
+
+  if(error){
+    $("adminOrdersMessage").textContent="Modification impossible.";
+    return;
+  }
+
+  $("adminOrdersMessage").textContent="Statut mis à jour.";
+  await loadAdminOrders();
+});
  let currentOrderRecord=null;
 
 function getOrderHistory(){
