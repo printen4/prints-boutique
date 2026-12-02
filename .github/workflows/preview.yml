@@ -1,0 +1,20 @@
+name: Preview admin-panel
+
+on:
+  push:
+    branches:
+      - admin-panel
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Archiver le site
+        uses: actions/upload-artifact@v4
+        with:
+          name: admin-panel-preview
+          path: .
+          retention-days: 7
